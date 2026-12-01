@@ -1,6 +1,7 @@
 ---
 import PageShell from '../layouts/PageShell.astro'
 import { LEGAL_SUPPORT_EMAIL, getLegalDocument, type LegalSection } from '../lib/legal-documents'
+import { withTrailingSlash } from '../lib/urls'
 
 interface Props {
   href: string
@@ -31,7 +32,7 @@ const document = getLegalDocument(href)
               {clause.links?.length && (
                 <p class="legal-clause-links">
                   {clause.links.map((link) => (
-                    <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noreferrer' : undefined}>{link.label}</a>
+                    <a href={withTrailingSlash(link.href)} target={link.external ? '_blank' : undefined} rel={link.external ? 'noreferrer' : undefined}>{link.label}</a>
                   ))}
                 </p>
               )}
@@ -52,7 +53,7 @@ const document = getLegalDocument(href)
 
     <footer class="legal-document-footer">
       <p>Обращения по документу: <a href={`mailto:${LEGAL_SUPPORT_EMAIL}`}>{LEGAL_SUPPORT_EMAIL}</a></p>
-      <a href="/legal">Все правила и реквизиты</a>
+      <a href="/legal/">Все правила и реквизиты</a>
     </footer>
   </article>
 </PageShell>

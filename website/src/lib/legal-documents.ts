@@ -132,7 +132,8 @@ export const legalDocuments: LegalDocumentEntry[] = [
 ]
 
 export function getLegalDocument(href: string) {
-  const document = legalDocuments.find((entry) => entry.href === href)
+  const normalizedHref = href !== '/' ? href.replace(/\/$/, '') : href
+  const document = legalDocuments.find((entry) => entry.href === normalizedHref)
   if (!document) throw new Error(`Unknown legal document: ${href}`)
   return document
 }

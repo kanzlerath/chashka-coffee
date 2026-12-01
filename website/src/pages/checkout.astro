@@ -8,7 +8,7 @@ const coffeeOrdersEnabled = (await getSiteSettings())?.coffeeOrdersEnabled ?? tr
   {coffeeOrdersEnabled ? <section class="checkout-page" aria-labelledby="checkout-title">
     <header class="checkout-heading"><h1 id="checkout-title">Оформление заказа</h1></header>
     <div class="checkout-loading" data-checkout-loading><span aria-hidden="true"></span>Проверяем корзину…</div>
-    <section class="checkout-empty" data-checkout-empty hidden><h2>Корзина пуста</h2><p>Добавьте кофе и вернитесь к оформлению.</p><a href="/coffee#catalog">Перейти к кофе</a></section>
+    <section class="checkout-empty" data-checkout-empty hidden><h2>Корзина пуста</h2><p>Добавьте кофе и вернитесь к оформлению.</p><a href="/coffee/#catalog">Перейти к кофе</a></section>
     <form class="checkout-layout" data-checkout-form hidden novalidate>
       <div class="checkout-order">
         <div class="checkout-section-title"><h2>Состав заказа</h2></div>
@@ -30,14 +30,14 @@ const coffeeOrdersEnabled = (await getSiteSettings())?.coffeeOrdersEnabled ?? tr
           <label>Комментарий<textarea name="comment" maxlength="1000" placeholder="Например, позвонить, когда заказ будет готов"></textarea></label>
         </fieldset>
         <div class="checkout-consents">
-          <label class="checkout-consent"><input name="privacy" type="checkbox" required /><span>Даю <a href="/consent" target="_blank">согласие на обработку персональных данных</a> для оформления заказа и ознакомлен(а) с <a href="/privacy" target="_blank">политикой</a>.</span></label>
-          <label class="checkout-consent"><input name="offer" type="checkbox" required /><span>Соглашаюсь с <a href="/offer" target="_blank">публичной офертой</a>.</span></label>
+          <label class="checkout-consent"><input name="privacy" type="checkbox" required /><span>Даю <a href="/consent/" target="_blank">согласие на обработку персональных данных</a> для оформления заказа и ознакомлен(а) с <a href="/privacy/" target="_blank">политикой</a>.</span></label>
+          <label class="checkout-consent"><input name="offer" type="checkbox" required /><span>Соглашаюсь с <a href="/offer/" target="_blank">публичной офертой</a>.</span></label>
         </div>
         <p class="checkout-error" data-checkout-error role="alert" hidden></p>
         <button class="checkout-submit" type="submit">Перейти к оплате</button>
       </div>
     </form>
-  </section> : <section class="checkout-page" aria-labelledby="checkout-title"><header class="checkout-heading"><h1 id="checkout-title">Онлайн-заказ временно недоступен</h1></header><section class="checkout-empty"><p>Попробуйте вернуться позже или выберите кофе в ресторане.</p><a href="/coffee#catalog">Перейти к кофе</a></section></section>}
+  </section> : <section class="checkout-page" aria-labelledby="checkout-title"><header class="checkout-heading"><h1 id="checkout-title">Онлайн-заказ временно недоступен</h1></header><section class="checkout-empty"><p>Попробуйте вернуться позже или выберите кофе в ресторане.</p><a href="/coffee/#catalog">Перейти к кофе</a></section></section>}
 </PageShell>
 
 <script>

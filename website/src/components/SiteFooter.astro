@@ -3,6 +3,7 @@ import ContactDialog from './ContactDialog.astro'
 import StoreBadges from './StoreBadges.astro'
 import { footerGroups, footerLegalLinks } from '../lib/footer-navigation'
 import { defaultFooterContact, type FooterContact } from '@chashka-coffee/contracts'
+import { withTrailingSlash } from '../lib/urls'
 interface Props { footerContact?: FooterContact }
 const contact = Astro.props.footerContact ?? defaultFooterContact
 const groups = footerGroups.map((group) => group.title === 'На связи' ? { ...group, links: [
@@ -20,7 +21,7 @@ const groups = footerGroups.map((group) => group.title === 'На связи' ? {
   <div class="footer-grid">
     {groups.map((group) => <div class="footer-link-group">
       <small>{group.title}</small>
-      {group.links.map((link) => <a href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noreferrer' : undefined}>{link.label}{link.external && <svg class="footer-external-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" /></svg>}</a>)}
+      {group.links.map((link) => <a href={withTrailingSlash(link.href)} target={link.external ? '_blank' : undefined} rel={link.external ? 'noreferrer' : undefined}>{link.label}{link.external && <svg class="footer-external-icon" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6" /></svg>}</a>)}
     </div>)}
     <div class="footer-cta">
       <p>Есть вопрос<br/>или идея?</p>
@@ -29,7 +30,7 @@ const groups = footerGroups.map((group) => group.title === 'На связи' ? {
   </div>
   <div class="footer-bottom">
     <span>© 2026 Чашка кофе</span>
-    <nav class="footer-legal" aria-label="Юридические документы">{footerLegalLinks.map((link) => <a href={link.href}>{link.label}</a>)}<button type="button" data-cookie-settings>Настройки cookies</button></nav>
+    <nav class="footer-legal" aria-label="Юридические документы">{footerLegalLinks.map((link) => <a href={withTrailingSlash(link.href)}>{link.label}</a>)}<button type="button" data-cookie-settings>Настройки cookies</button></nav>
     <a class="footer-to-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
   </div>
   <b>ЧАШКА КОФЕ</b>

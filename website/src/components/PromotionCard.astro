@@ -1,6 +1,7 @@
 ---
 import type { PromotionCardEntry } from '../lib/promotions'
 import { promotionAction, promotionPeriodLabel } from '../lib/promotions'
+import { withTrailingSlash } from '../lib/urls'
 
 interface Props {
   entry: PromotionCardEntry
@@ -9,10 +10,11 @@ interface Props {
 }
 
 const { entry, fallbackImage, featured = false } = Astro.props
-const detailHref = `/promotions/${entry.slug}`
+const detailHref = `/promotions/${entry.slug}/`
 const action = promotionAction(entry)
+const actionHref = withTrailingSlash(action.href)
 const period = promotionPeriodLabel(entry)
-const showSeparateDetails = action.href !== detailHref
+const showSeparateDetails = actionHref !== detailHref
 ---
 
 <article class:list={['promotion-card', { 'promotion-card--featured': featured }]}>
@@ -25,7 +27,7 @@ const showSeparateDetails = action.href !== detailHref
     {entry.excerpt && <p>{entry.excerpt}</p>}
     <footer>
       {showSeparateDetails && <a class="promotion-card__details" href={detailHref}>Условия акции</a>}
-      <a class="promotion-card__action" href={action.href} target={action.external ? '_blank' : undefined} rel={action.external ? 'noopener noreferrer' : undefined}>
+      <a class="promotion-card__action" href={actionHref} target={action.external ? '_blank' : undefined} rel={action.external ? 'noopener noreferrer' : undefined}>
         <span>{action.label}</span>
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" /></svg>
       </a>

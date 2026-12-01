@@ -65,7 +65,7 @@ const dishPayload = (item:RestaurantMenuResponse['categories'][number]['items'][
       <div class="restaurant-picker-panel" id="restaurant-picker-panel" hidden>
         <div class="restaurant-picker-list">{menuRestaurants.map((restaurant) => restaurant.slug === currentSlug
           ? <span class="restaurant-option active" aria-current="page"><span class="restaurant-option-mark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17s5-4.4 5-9a5 5 0 0 0-10 0c0 4.6 5 9 5 9Z"></path><circle cx="10" cy="8" r="1.7"></circle></svg></span><span class="restaurant-option-copy"><b>{restaurant.name.replace('Чашка кофе — ', '')}</b><small>{restaurant.address}</small></span><span class="restaurant-option-state"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 10 3 3 6-6"></path></svg></span></span>
-          : <a class="restaurant-option" href={`/restaurants/${restaurant.slug}/menu`}><span class="restaurant-option-mark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17s5-4.4 5-9a5 5 0 0 0-10 0c0 4.6 5 9 5 9Z"></path><circle cx="10" cy="8" r="1.7"></circle></svg></span><span class="restaurant-option-copy"><b>{restaurant.name.replace('Чашка кофе — ', '')}</b><small>{restaurant.address}</small></span><span class="restaurant-option-state"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"></path></svg></span></a>)}</div>
+          : <a class="restaurant-option" href={`/restaurants/${restaurant.slug}/menu/`}><span class="restaurant-option-mark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17s5-4.4 5-9a5 5 0 0 0-10 0c0 4.6 5 9 5 9Z"></path><circle cx="10" cy="8" r="1.7"></circle></svg></span><span class="restaurant-option-copy"><b>{restaurant.name.replace('Чашка кофе — ', '')}</b><small>{restaurant.address}</small></span><span class="restaurant-option-state"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"></path></svg></span></a>)}</div>
       </div>
     </div>
   </header>
@@ -85,7 +85,7 @@ const dishPayload = (item:RestaurantMenuResponse['categories'][number]['items'][
     })}</div></section>)}<div class="menu-empty" data-menu-empty hidden><h2>Ничего не нашли</h2><p>Попробуйте другое название или выберите категорию.</p></div></div>
   </div>
   <DishDialog />
-</div> : <section class="menu-unavailable"><p>Меню</p><h1>{menuHeading}</h1><h2>Меню временно недоступно.</h2><span>Попробуйте обновить страницу немного позже или выберите другой ресторан.</span><a href="/restaurants">К ресторанам</a></section>}
+</div> : <section class="menu-unavailable"><p>Меню</p><h1>{menuHeading}</h1><h2>Меню временно недоступно.</h2><span>Попробуйте обновить страницу немного позже или выберите другой ресторан.</span><a href="/restaurants/">К ресторанам</a></section>}
 
 <style>
   :global(html:has([data-restaurant-menu])){scroll-behavior:smooth}

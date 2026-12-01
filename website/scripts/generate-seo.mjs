@@ -14,6 +14,7 @@ export async function generateSeoFiles({ outDir, siteUrl, disallowIndexing = fal
     const canonical = /<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i.exec(html)?.[1]
     if (!canonical) continue
     const url = new URL(canonical)
+    if (url.pathname !== '/' && !url.pathname.endsWith('/')) url.pathname += '/'
     if (url.origin === site.origin) urls.add(url.href)
   }
 
@@ -21,7 +22,7 @@ export async function generateSeoFiles({ outDir, siteUrl, disallowIndexing = fal
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...urls].sort().map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`).join('\n')}\n</urlset>\n`
   const robots = disallowIndexing
     ? 'User-agent: *\nDisallow: /\n'
-    : `User-agent: *\nAllow: /\nSitemap: ${site.origin}/sitemap.xml\n`
+    : `User-agent: *\nAllow: /\nClean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&yclid&gclid&fbclid&_openstat /\nSitemap: ${site.origin}/sitemap.xml\n`
 
   await writeFile(join(outDir, 'sitemap.xml'), sitemap)
   await writeFile(join(outDir, 'robots.txt'), robots)

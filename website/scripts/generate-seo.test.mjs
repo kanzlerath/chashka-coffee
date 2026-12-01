@@ -16,9 +16,11 @@ test('production sitemap uses canonical URLs and excludes private pages', async 
 
     expect(await generateSeoFiles({ outDir, siteUrl: 'https://chashkacoffee.ru' })).toBe(2)
     const sitemap = await readFile(join(outDir, 'sitemap.xml'), 'utf8')
-    expect(sitemap).toContain('https://chashkacoffee.ru/restaurants')
+    expect(sitemap).toContain('https://chashkacoffee.ru/restaurants/')
     expect(sitemap).not.toContain('/account')
-    expect(await readFile(join(outDir, 'robots.txt'), 'utf8')).toContain('Allow: /')
+    const robots = await readFile(join(outDir, 'robots.txt'), 'utf8')
+    expect(robots).toContain('Allow: /')
+    expect(robots).toContain('Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&yclid&gclid&fbclid&_openstat /')
   } finally {
     await rm(outDir, { recursive: true, force: true })
   }

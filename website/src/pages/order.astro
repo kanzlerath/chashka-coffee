@@ -4,11 +4,11 @@ import PageShell from '../layouts/PageShell.astro'
 <PageShell title="Ваш заказ" description="Статус заказа кофе на самовывоз." active="coffee" noindex>
   <section class="order-page" aria-live="polite">
     <div class="order-loading" data-order-loading><span aria-hidden="true"></span>Открываем заказ…</div>
-    <section class="order-error" data-order-error hidden><h1>Не получилось<br/>открыть заказ.</h1><span data-order-error-copy>Проверьте ссылку или вернитесь к каталогу.</span><a href="/coffee">Перейти к кофе</a></section>
+    <section class="order-error" data-order-error hidden><h1>Не получилось<br/>открыть заказ.</h1><span data-order-error-copy>Проверьте ссылку или вернитесь к каталогу.</span><a href="/coffee/">Перейти к кофе</a></section>
     <article class="order-receipt" data-order-receipt hidden>
       <header class="order-receipt-header">
         <div class="order-receipt-copy">
-          <a class="order-back-link" href="/account">К заказам</a>
+          <a class="order-back-link" href="/account/">К заказам</a>
           <span class="order-number" data-order-number>Заказ</span>
           <h1 data-order-status>Ожидает оплаты</h1>
           <span data-order-status-copy></span>
@@ -23,7 +23,7 @@ import PageShell from '../layouts/PageShell.astro'
           <div class="order-actions">
             <button type="button" data-order-pay hidden>Перейти к оплате</button>
             <button type="button" data-order-refresh>Обновить статус</button>
-            <a href="/account">В личный кабинет</a>
+            <a href="/account/">В личный кабинет</a>
           </div>
         </aside>
       </div>

@@ -1,5 +1,6 @@
 ---
 import { sanitizeRichText, type ContentBlock } from '@chashka-coffee/contracts'
+import { withTrailingSlash } from '../lib/urls'
 const { blocks = [] } = Astro.props as { blocks?: ContentBlock[] }
 const visible = blocks.filter((block) => block.isVisible)
 const variantClass = (prefix: string, value: string) => `${prefix}-${value.toLowerCase().replaceAll('_', '-')}`
@@ -13,7 +14,7 @@ const headingTag = (level?: 'H1' | 'H2' | 'H3' | 'H4' | 'H5' | 'H6') => (level ?
     if (block.type === 'GALLERY') return <section class:list={['editorial-gallery', `editorial-gallery-${(block.layout ?? 'MOSAIC').toLowerCase()}`]}>{block.images.map((image, index) => <figure><button class="editorial-gallery-open" type="button" aria-label={`Открыть фото ${index + 1} в полном размере`}><img src={image.url} alt={image.alt} loading="lazy" /></button>{image.caption && <figcaption>{image.caption}</figcaption>}</figure>)}</section>
     if (block.type === 'QUOTE') return <blockquote class:list={['editorial-quote', variantClass('editorial-quote', block.style ?? 'DARK'), variantClass('editorial-copy', block.textSize ?? 'NORMAL')]}><div class="editorial-rich-text" set:html={sanitizeRichText(block.text)}></div>{block.attribution && <cite>{block.attribution}</cite>}</blockquote>
     if (block.type === 'VIDEO') return <section class:list={['editorial-video', variantClass('editorial-video', block.layout ?? 'WIDE')]}> <video controls playsinline poster={block.posterUrl ?? undefined} src={block.videoUrl}></video>{block.title && <p>{block.title}</p>}</section>
-    const Heading = headingTag(block.titleLevel); return <section class:list={['editorial-cta', variantClass('editorial-cta', block.style ?? 'ACCENT'), variantClass('editorial-copy', block.textSize ?? 'NORMAL')]}><div><Heading>{block.title}</Heading>{block.text && <div class="editorial-rich-text" set:html={sanitizeRichText(block.text)}></div>}</div><a class="button button-solid" href={block.url}>{block.label}</a></section>
+    const Heading = headingTag(block.titleLevel); return <section class:list={['editorial-cta', variantClass('editorial-cta', block.style ?? 'ACCENT'), variantClass('editorial-copy', block.textSize ?? 'NORMAL')]}><div><Heading>{block.title}</Heading>{block.text && <div class="editorial-rich-text" set:html={sanitizeRichText(block.text)}></div>}</div><a class="button button-solid" href={withTrailingSlash(block.url)}>{block.label}</a></section>
   })}
   {visible.some((block) => block.type === 'GALLERY' && block.images.length > 0) && <dialog class="editorial-lightbox" aria-label="Просмотр фотографий" data-editorial-lightbox>
     <div class="editorial-lightbox-toolbar"><span data-lightbox-count aria-live="polite"></span><button type="button" data-lightbox-close aria-label="Закрыть просмотр">×</button></div>

@@ -12,17 +12,20 @@ import '../styles/public-system.css';
 interface Props { title: string; description?: string; active?: string; footer?: boolean; image?: string; noindex?: boolean }
 const { title, description = 'Чашка кофе — сеть ресторанов в Новосибирске.', active = '', footer = true, image = '/images/home-hero-v1.png', noindex = false } = Astro.props;
 const siteOrigin = import.meta.env.PUBLIC_SITE_URL ?? Astro.url.origin
+const routePath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/$/, '')
 const analyticsUrl = `${import.meta.env.PUBLIC_API_URL ?? 'http://localhost:3000'}/api/analytics/page-view`
 const rawYandexMetrikaId = import.meta.env.PUBLIC_YANDEX_METRIKA_ID ?? ''
 const yandexMetrikaId = /^\d+$/.test(rawYandexMetrikaId) ? rawYandexMetrikaId : ''
 const siteSettings = await getSiteSettings()
 const managedPageKeys: Record<string, Parameters<typeof getManagedPage>[0]> = { '/': 'HOME', '/about': 'ABOUT', '/coffee': 'COFFEE', '/restaurants': 'RESTAURANTS', '/delivery': 'DELIVERY', '/app': 'APP', '/loyalty': 'LOYALTY', '/certificates': 'CERTIFICATES', '/bakery': 'BAKERY', '/franchise': 'FRANCHISE', '/jobs': 'JOBS', '/contacts': 'CONTACTS', '/banquets': 'BANQUETS', '/promotions': 'PROMOTIONS' }
-const managedPage = await getManagedPage(managedPageKeys[Astro.url.pathname] ?? null)
+const managedPage = await getManagedPage(managedPageKeys[routePath] ?? null)
 const genericSeo = await getSeoMetadata(Astro.url.pathname)
 const seo = resolveSeoMetadata({ title, description, image }, genericSeo ? { title: genericSeo.title, description: genericSeo.description, seoImageUrl: genericSeo.imageUrl } : managedPage ? { title: managedPage.seoTitle, description: managedPage.seoDescription, seoImageUrl: managedPage.seoImageUrl } : null)
 const hasExactSeoTitle = Boolean(genericSeo?.title?.trim() || managedPage?.seoTitle?.trim())
 const documentTitle = hasExactSeoTitle ? seo.title : `${seo.title} — Чашка кофе`
-const canonical = new URL(genericSeo?.canonicalUrl || Astro.url.pathname, siteOrigin)
+const canonicalPath = genericSeo?.canonicalUrl || Astro.url.pathname
+const canonical = new URL(canonicalPath, siteOrigin)
+if (canonical.pathname !== '/' && !canonical.pathname.endsWith('/')) canonical.pathname += '/'
 const effectiveNoindex = noindex || Boolean(genericSeo?.noindex)
 const coffeeOrdersEnabled = siteSettings?.coffeeOrdersEnabled ?? true
 ---

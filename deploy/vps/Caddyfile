@@ -45,9 +45,32 @@
 	reverse_proxy chashka-coffee-dev-api-1:3000
 }
 
-chashkacoffee.ru {
+
+# Canonicalize the public origin and trailing-slash page URLs in one hop.
+# Only safe navigation requests are redirected; files, uploads, and form
+# submissions keep their original method and URL.
+http://chashkacoffee.ru {
+	@pageNoSlash {
+		method GET HEAD
+		path_regexp pageNoSlash ^/.+[^/]$
+		not path /uploads/* /images/* /brand/* /brand-badges/*
+		not path_regexp fileExtension \.[^/]+$
+	}
+	redir @pageNoSlash https://chashkacoffee.ru{path}/ permanent
+	@safeRequest method GET HEAD
+	redir @safeRequest https://chashkacoffee.ru{uri} permanent
+}
+
+https://chashkacoffee.ru {
 	encode zstd gzip
 	header -Server
+	@pageNoSlash {
+		method GET HEAD
+		path_regexp pageNoSlash ^/.+[^/]$
+		not path /uploads/* /images/* /brand/* /brand-badges/*
+		not path_regexp fileExtension \.[^/]+$
+	}
+	redir @pageNoSlash https://chashkacoffee.ru{path}/ permanent
 
 	handle_path /uploads/* {
 		header Cache-Control "public, max-age=31536000, immutable"
@@ -60,7 +83,26 @@ chashkacoffee.ru {
 	file_server
 }
 
-www.chashkacoffee.ru {
+http://www.chashkacoffee.ru {
+	@pageNoSlash {
+		method GET HEAD
+		path_regexp pageNoSlash ^/.+[^/]$
+		not path /uploads/* /images/* /brand/* /brand-badges/*
+		not path_regexp fileExtension \.[^/]+$
+	}
+	redir @pageNoSlash https://chashkacoffee.ru{path}/ permanent
+	@safeRequest method GET HEAD
+	redir @safeRequest https://chashkacoffee.ru{uri} permanent
+}
+
+https://www.chashkacoffee.ru {
+	@pageNoSlash {
+		method GET HEAD
+		path_regexp pageNoSlash ^/.+[^/]$
+		not path /uploads/* /images/* /brand/* /brand-badges/*
+		not path_regexp fileExtension \.[^/]+$
+	}
+	redir @pageNoSlash https://chashkacoffee.ru{path}/ permanent
 	redir https://chashkacoffee.ru{uri} permanent
 }
 

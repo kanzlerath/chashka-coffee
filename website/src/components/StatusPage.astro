@@ -1,5 +1,6 @@
 ---
 import PageShell from '../layouts/PageShell.astro'
+import { withTrailingSlash } from '../lib/urls'
 
 interface Props {
   title: string
@@ -30,7 +31,7 @@ const {
       <p>{eyebrow}</p>
       <h1>{heading}</h1>
       <span>{copy}</span>
-      <a class="button" href={actionHref}>{action}</a>
+      <a class="button" href={withTrailingSlash(actionHref)}>{action}</a>
     </div>
     <b aria-hidden="true">{mark}</b>
   </section>

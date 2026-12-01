@@ -19,7 +19,7 @@ const {
 const publishedAt = getPublicationDate(entry)
 ---
 
-<a class="news-card" href={`/journal/${entry.slug}`}>
+<a class="news-card" href={`/journal/${entry.slug}/`}>
   <figure class="news-card__image">
     <img src={entry.imageUrl ?? fallbackImage} alt={`Обложка новости «${entry.title}»`} loading="lazy" />
   </figure>

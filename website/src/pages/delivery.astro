@@ -64,8 +64,8 @@ const cargo = [
         <h1 id="delivery-title"><span>{heroLines[0]}</span>{heroLines.length > 1 && <em>{heroLines.slice(1).join(' ')}</em>}</h1>
         <p>{heroDescription}</p>
         <div class="delivery-actions">
-          <a class="delivery-button delivery-button-dark" href="/app">Заказать в приложении</a>
-          <a class="delivery-button delivery-button-accent" href="/menu">Посмотреть меню</a>
+          <a class="delivery-button delivery-button-dark" href="/app/">Заказать в приложении</a>
+          <a class="delivery-button delivery-button-accent" href="/menu/">Посмотреть меню</a>
         </div>
       </div>
     </section>
@@ -92,7 +92,7 @@ const cargo = [
       <div class="delivery-cargo-copy" data-delivery-reveal>
         <h2 id="cargo-title">Везём весь<br /><em>ваш день.</em></h2>
         <p>Не только кофе: соберите полноценный заказ из меню ближайшего ресторана.</p>
-        <a class="delivery-button delivery-button-accent" href="/menu">Выбрать блюда</a>
+        <a class="delivery-button delivery-button-accent" href="/menu/">Выбрать блюда</a>
       </div>
       <div class="delivery-cargo-scene" aria-label="Блюда для доставки">
         {cargo.map((item, index) => (
@@ -113,7 +113,7 @@ const cargo = [
       </header>
 
       <div class="delivery-ordering-board" data-delivery-reveal>
-        <a class="delivery-ordering-card delivery-ordering-app" href="/app" aria-label="Открыть приложение «Чашки кофе»">
+        <a class="delivery-ordering-card delivery-ordering-app" href="/app/" aria-label="Открыть приложение «Чашки кофе»">
           <div>
             <h3>Приложение<br />«Чашки кофе»</h3>
           </div>
@@ -137,7 +137,7 @@ const cargo = [
           </span>
         </a>
 
-        <a class="delivery-ordering-card delivery-ordering-pickup" href="/restaurants" aria-label="Выбрать ресторан для самовывоза">
+        <a class="delivery-ordering-card delivery-ordering-pickup" href="/restaurants/" aria-label="Выбрать ресторан для самовывоза">
           <div>
             <h3>Самовывоз<br />без ожидания</h3>
           </div>
@@ -171,7 +171,7 @@ const cargo = [
           <span>Итого</span>
           <strong>Хороший день</strong>
         </div>
-        <a class="delivery-button delivery-button-accent" href="/menu">Смотреть меню</a>
+        <a class="delivery-button delivery-button-accent" href="/menu/">Смотреть меню</a>
       </div>
     </section>
   </div>

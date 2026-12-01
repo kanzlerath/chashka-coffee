@@ -5,6 +5,7 @@ import JournalCard from '../components/JournalCard.astro';
 import type { ContentEntry, HomepagePublicResponse, RestaurantSummary } from '@chashka-coffee/contracts';
 import { formatMenuPortion } from '../lib/menu-portion';
 import { getManagedPage, managedPageImage } from '../lib/public-api';
+import { withTrailingSlash } from '../lib/urls';
 
 const apiUrl = import.meta.env.PUBLIC_API_URL ?? 'http://localhost:3000'
 let homepage: HomepagePublicResponse | null = null
@@ -134,7 +135,7 @@ const eventTitle = featuredEvent?.title ?? 'Вечер в Чашке'
           })()}
           {slide.eyebrow && <p class="story-kicker">{slide.eyebrow}</p>}
           {slide.description && <p class="story-description">{slide.description}</p>}
-          {slide.ctaLabel && slide.ctaUrl && <a class="ui-button ui-button--fill" href={slide.ctaUrl}>{slide.ctaLabel}</a>}
+          {slide.ctaLabel && slide.ctaUrl && <a class="ui-button ui-button--fill" href={withTrailingSlash(slide.ctaUrl)}>{slide.ctaLabel}</a>}
         </article>)}
       </div>
       {slides.length > 1 && <div class="story-navigation" aria-label="Управление историями">
@@ -155,33 +156,33 @@ const eventTitle = featuredEvent?.title ?? 'Вечер в Чашке'
       <div class="bestseller-viewport" data-bestseller-viewport aria-label="Бестселлеры" aria-roledescription="карусель" tabindex="0">
         <div class="bestseller-list" data-bestseller-track style={`--bestseller-card-basis:${bestsellers.length === 2 ? '72%' : bestsellers.length === 3 ? '42%' : '30.4%'}`}>{bestsellers.map((item, index) => <button type="button" class="product-card" data-bestseller-card data-bestseller-index={index} data-dish-trigger data-dish={bestsellerPayload(item)} aria-haspopup="dialog"><div class="product-card-image"><img src={item.imageUrl} alt="" loading="lazy" draggable="false" />{item.badge && <span class={`product-badge product-badge--${item.badgeTone}`}>{item.badge}</span>}</div><div class="product-card-info"><small>{item.categoryName}</small><h3>{item.name}</h3><div><span>{item.output}</span><strong>{item.price}</strong></div></div></button>)}</div>
       </div>
-      <a class="ui-button ui-button--outline section-action" href="/menu">Смотреть все</a>
+      <a class="ui-button ui-button--outline section-action" href="/menu/">Смотреть все</a>
     </section>
 
     <section class="home-bento" aria-label="Разделы Чашки кофе">
-      <a class="bento-card bento-app" href="/app"><h2>Приложение<br />«Чашка кофе»</h2><img class="bento-art bento-art-app" src="/brand/bento/App.svg" alt="" aria-hidden="true" /></a>
-      <a class="bento-card bento-coffee" href="/coffee"><h2>Кофе<br />для дома</h2><img class="bento-art bento-art-coffee" src="/brand/bento/Coffeeshop.svg" alt="" aria-hidden="true" /></a>
-      <a class="bento-card bento-event" href={featuredEvent ? `/events/${featuredEvent.slug}` : '/events'}><h2>{eventTitle}</h2><img class="bento-art bento-art-event" src="/brand/bento/Evenings.svg" alt="" aria-hidden="true" /></a>
-      <a class="bento-card bento-promo" href={featuredPromotion ? `/promotions/${featuredPromotion.slug}` : '/promotions'}><h2>Акции<br />и новинки</h2><img class="bento-art bento-art-promo" src="/brand/bento/Sale.svg" alt="" aria-hidden="true" /></a>
-      <a class="bento-card bento-certificates" href="/certificates"><h2>Сертификаты</h2><img class="bento-art bento-art-certificate" src="/brand/bento/Certificate.svg" alt="" aria-hidden="true" /></a>
-      <a class="bento-card bento-bakery" href="/bakery"><h2>Десерты</h2><img class="bento-art bento-art-cake" src="/brand/bento/Cake.svg" alt="" aria-hidden="true" /></a>
+      <a class="bento-card bento-app" href="/app/"><h2>Приложение<br />«Чашка кофе»</h2><img class="bento-art bento-art-app" src="/brand/bento/App.svg" alt="" aria-hidden="true" /></a>
+      <a class="bento-card bento-coffee" href="/coffee/"><h2>Кофе<br />для дома</h2><img class="bento-art bento-art-coffee" src="/brand/bento/Coffeeshop.svg" alt="" aria-hidden="true" /></a>
+      <a class="bento-card bento-event" href={withTrailingSlash(featuredEvent ? `/events/${featuredEvent.slug}` : '/events')}><h2>{eventTitle}</h2><img class="bento-art bento-art-event" src="/brand/bento/Evenings.svg" alt="" aria-hidden="true" /></a>
+      <a class="bento-card bento-promo" href={withTrailingSlash(featuredPromotion ? `/promotions/${featuredPromotion.slug}` : '/promotions')}><h2>Акции<br />и новинки</h2><img class="bento-art bento-art-promo" src="/brand/bento/Sale.svg" alt="" aria-hidden="true" /></a>
+      <a class="bento-card bento-certificates" href="/certificates/"><h2>Сертификаты</h2><img class="bento-art bento-art-certificate" src="/brand/bento/Certificate.svg" alt="" aria-hidden="true" /></a>
+      <a class="bento-card bento-bakery" href="/bakery/"><h2>Десерты</h2><img class="bento-art bento-art-cake" src="/brand/bento/Cake.svg" alt="" aria-hidden="true" /></a>
     </section>
 
     <section class="home-day" aria-labelledby="day-title">
       <div class="day-intro"><h2 id="day-title">{daySection.title.split('\n').map((line) => <>{line}<br /></>)}</h2>{daySection.description && <p>{daySection.description}</p>}</div>
-      <div class="day-stops">{daySection.parts.map((part) => <a href={safeMenuHref(part.ctaUrl) ?? '/'}><small>{part.label}</small><h3>{part.title.split('\n').map((line) => <>{line}<br /></>)}</h3>{part.description && <p>{part.description}</p>}</a>)}</div>
+      <div class="day-stops">{daySection.parts.map((part) => <a href={withTrailingSlash(safeMenuHref(part.ctaUrl) ?? '/')}><small>{part.label}</small><h3>{part.title.split('\n').map((line) => <>{line}<br /></>)}</h3>{part.description && <p>{part.description}</p>}</a>)}</div>
     </section>
 
     <section class="home-menu home-section" aria-labelledby="menu-title">
       <header class="home-section-head"><div><h2 id="menu-title">Меню по настроению</h2></div></header>
       <div class="menu-grid">
-        <a class="menu-tile menu-main" href="/menu"><img src={menuTileImage.imageUrl} alt={menuTileImage.imageAlt} loading="lazy" /><span>Завтраки</span></a>
-        <a class="menu-tile menu-tile-coffee" href="/menu"><span>Кофе</span><img class="menu-tile-art menu-art-coffee" src="/images/coffee-inhouse.svg" alt="" aria-hidden="true" /></a>
-        <a class="menu-tile menu-tile-seasonal" href="/promotions"><span>Летние<br />хиты</span><img class="menu-tile-art menu-art-seasonal" src="/images/summer-hits.svg" alt="" aria-hidden="true" /></a>
-        <a class="menu-tile menu-tile-hot" href="/menu"><span>Горячие<br />блюда</span><img class="menu-tile-art menu-art-hot" src="/images/hot-dish.svg" alt="" aria-hidden="true" /></a>
-        <a class="menu-tile menu-tile-salad" href="/menu"><span>Закуски<br />и салаты</span><img class="menu-tile-art menu-art-salad" src="/images/appetit.svg" alt="" aria-hidden="true" /></a>
-        <a class="menu-tile menu-tile-dessert" href="/bakery"><span>Десерты<br />и выпечка</span><img class="menu-tile-art menu-art-dessert" src="/images/desserts.svg" alt="" aria-hidden="true" /></a>
-        <a class="menu-all" href="/menu"><span>Посмотреть все блюда</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" /></svg></a>
+        <a class="menu-tile menu-main" href="/menu/"><img src={menuTileImage.imageUrl} alt={menuTileImage.imageAlt} loading="lazy" /><span>Завтраки</span></a>
+        <a class="menu-tile menu-tile-coffee" href="/menu/"><span>Кофе</span><img class="menu-tile-art menu-art-coffee" src="/images/coffee-inhouse.svg" alt="" aria-hidden="true" /></a>
+        <a class="menu-tile menu-tile-seasonal" href="/promotions/"><span>Летние<br />хиты</span><img class="menu-tile-art menu-art-seasonal" src="/images/summer-hits.svg" alt="" aria-hidden="true" /></a>
+        <a class="menu-tile menu-tile-hot" href="/menu/"><span>Горячие<br />блюда</span><img class="menu-tile-art menu-art-hot" src="/images/hot-dish.svg" alt="" aria-hidden="true" /></a>
+        <a class="menu-tile menu-tile-salad" href="/menu/"><span>Закуски<br />и салаты</span><img class="menu-tile-art menu-art-salad" src="/images/appetit.svg" alt="" aria-hidden="true" /></a>
+        <a class="menu-tile menu-tile-dessert" href="/bakery/"><span>Десерты<br />и выпечка</span><img class="menu-tile-art menu-art-dessert" src="/images/desserts.svg" alt="" aria-hidden="true" /></a>
+        <a class="menu-all" href="/menu/"><span>Посмотреть все блюда</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" /></svg></a>
       </div>
     </section>
 
@@ -191,18 +192,18 @@ const eventTitle = featuredEvent?.title ?? 'Вечер в Чашке'
         <div class="place-feature">
           {allPlaces.map((place, index) => <article class:list={{ 'is-active': index === 0 }} data-place-panel={place.slug} data-place-group={place.group}>
             <img src={place.coverImageUrl ?? productFallbacks[index % productFallbacks.length]} alt="" loading="lazy" />
-            <div><h3>{place.name.replace('Чашка кофе — ', '')}</h3><span>{place.address}<br />{place.openingHoursLabel}</span><a class="ui-button ui-button--fill" href={`/restaurants/${place.slug}`}>Подробнее</a></div>
+            <div><h3>{place.name.replace('Чашка кофе — ', '')}</h3><span>{place.address}<br />{place.openingHoursLabel}</span><a class="ui-button ui-button--fill" href={`/restaurants/${place.slug}/`}>Подробнее</a></div>
           </article>)}
         </div>
         <div class="place-list">{allPlaces.map((place) => <button data-place-button={place.slug} type="button"><span>{place.name.replace('Чашка кофе — ', '')}</span><small>{place.address}</small></button>)}</div>
       </div>
-      <a class="ui-button ui-button--outline section-action" href="/restaurants">Все рестораны</a>
+      <a class="ui-button ui-button--outline section-action" href="/restaurants/">Все рестораны</a>
     </section>
 
     <div class="home-final-callouts">
-      <section class="home-home-coffee" aria-labelledby="home-coffee-title"><div><h2 id="home-coffee-title">Заварите<br />свой момент</h2><p>Зерно, дрипы и капсулы для утра дома, офиса или дороги, которую вы выбираете сами.</p><a class="ui-button ui-button--fill" href="/coffee">Выбрать кофе</a></div><img class="home-coffee-visual" src="/images/home-beans.svg" alt="" aria-hidden="true" /></section>
+      <section class="home-home-coffee" aria-labelledby="home-coffee-title"><div><h2 id="home-coffee-title">Заварите<br />свой момент</h2><p>Зерно, дрипы и капсулы для утра дома, офиса или дороги, которую вы выбираете сами.</p><a class="ui-button ui-button--fill" href="/coffee/">Выбрать кофе</a></div><img class="home-coffee-visual" src="/images/home-beans.svg" alt="" aria-hidden="true" /></section>
 
-      <section class="home-app-loyalty" aria-labelledby="loyalty-title"><div class="loyalty-copy"><h2 id="loyalty-title">Бонусы за<br />любимые встречи</h2><p>Показывайте карту при каждом заказе, копите бонусы и оплачивайте ими следующие визиты.</p><a class="ui-button ui-button--fill" href="/loyalty">О программе лояльности</a></div><img class="loyalty-visual" src="/images/loyalty-system.svg" alt="" aria-hidden="true" /></section>
+      <section class="home-app-loyalty" aria-labelledby="loyalty-title"><div class="loyalty-copy"><h2 id="loyalty-title">Бонусы за<br />любимые встречи</h2><p>Показывайте карту при каждом заказе, копите бонусы и оплачивайте ими следующие визиты.</p><a class="ui-button ui-button--fill" href="/loyalty/">О программе лояльности</a></div><img class="loyalty-visual" src="/images/loyalty-system.svg" alt="" aria-hidden="true" /></section>
     </div>
 
     <section class="home-journal home-section" aria-labelledby="journal-title">
@@ -210,7 +211,7 @@ const eventTitle = featuredEvent?.title ?? 'Вечер в Чашке'
       <div class="journal-list">
         {journal.map((article, index) => <JournalCard entry={article} fallbackImage={productFallbacks[index]} headingLevel={3} />)}
       </div>
-      <a class="ui-button ui-button--outline section-action" href="/journal">Посмотреть все</a>
+      <a class="ui-button ui-button--outline section-action" href="/journal/">Посмотреть все</a>
     </section>
 
     <div class="home-marquee" aria-label="Чашка кофе: кофе, завтраки, десерты и встречи"><div>ЧАШКА КОФЕ <i>✦</i> КОФЕ <i>✦</i> ЗАВТРАКИ <i>✦</i> ДЕСЕРТЫ <i>✦</i> ВСТРЕЧИ <i>✦</i> ЧАШКА КОФЕ <i>✦</i> КОФЕ <i>✦</i> ЗАВТРАКИ <i>✦</i> ДЕСЕРТЫ <i>✦</i> ВСТРЕЧИ <i>✦</i></div></div>

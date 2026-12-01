@@ -2,13 +2,14 @@
 import type { Product } from '@chashka-coffee/contracts'
 import TastingNote from './TastingNote.astro'
 import { productFromPrice } from '../lib/product-presentation'
+import { withTrailingSlash } from '../lib/urls'
 
 const { product, presentation = 'editorial' } = Astro.props as { product: Product; presentation?: 'editorial' | 'menu' }
 const variant = product.variants.find((item) => item.isAvailable) ?? product.variants[0]
 const price = variant ? `${Math.round(variant.priceKopecks / 100).toLocaleString('ru-RU')} ₽` : 'Уточняйте'
 const fromPrice = productFromPrice(product)
 const cakePrice = fromPrice ? `от ${Math.round(fromPrice / 100).toLocaleString('ru-RU')} ₽` : 'Цена по запросу'
-const href = product.type === 'COFFEE' ? `/coffee/${product.slug}` : `/bakery/${product.slug}`
+const href = withTrailingSlash(product.type === 'COFFEE' ? `/coffee/${product.slug}` : `/bakery/${product.slug}`)
 const imageStyle = product.imageCrop
   ? `--card-image-focus-x:${product.imageCrop.focusX}%;--card-image-focus-y:${product.imageCrop.focusY}%;--card-image-zoom:${product.imageCrop.zoom};`
   : undefined

@@ -1,6 +1,7 @@
 ---
 import PageShell from '../layouts/PageShell.astro'
 import { legalDocuments } from '../lib/legal-documents'
+import { withTrailingSlash } from '../lib/urls'
 ---
 
 <PageShell title="Правила и реквизиты" description="Правила, условия и сведения об организациях Чашки кофе." active="about">
@@ -8,7 +9,7 @@ import { legalDocuments } from '../lib/legal-documents'
     <h1>Правила и реквизиты</h1>
     <nav aria-label="Список юридических документов">
       {legalDocuments.map((document) => (
-        <a href={document.href}><span>{document.title}</span><span aria-hidden="true">→</span></a>
+        <a href={withTrailingSlash(document.href)}><span>{document.title}</span><span aria-hidden="true">→</span></a>
       ))}
     </nav>
   </main>

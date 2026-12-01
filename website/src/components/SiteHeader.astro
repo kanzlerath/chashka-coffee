@@ -1,6 +1,7 @@
 ---
 import { CATERING_URL } from '../lib/footer-navigation'
 import { getSiteSettings } from '../lib/public-api'
+import { withTrailingSlash } from '../lib/urls'
 
 interface Props { active?: string; coffeeOrdersEnabled?: boolean }
 
@@ -74,7 +75,7 @@ const moreGroups = [
 <header class="site-header" data-site-header>
   <div class="site-header-main">
     <nav class="site-nav" aria-label="Основная навигация">
-      {primary.map(([key, label, href]) => <a class:list={[{ active: active === key }]} href={href}>{label}</a>)}
+      {primary.map(([key, label, href]) => <a class:list={[{ active: active === key }]} href={withTrailingSlash(href)}>{label}</a>)}
       <button class="site-more-toggle" type="button" aria-controls="site-more-links" aria-expanded="false" aria-label="Открыть остальные разделы">
         <svg class="site-more-arrow" viewBox="0 0 20 12" aria-hidden="true"><path d="m2 2 8 8 8-8" /></svg>
       </button>
@@ -100,12 +101,12 @@ const moreGroups = [
       </section>
       <section class="site-more-details" aria-label="Подразделы">
         {moreGroups.map((group, index) => <div class:list={['site-more-group', { 'is-active': index === 0 }]} id={`site-more-panel-${index}`} data-more-panel={index} aria-hidden={index === 0 ? 'false' : 'true'} inert={index !== 0}>
-          <div>{group.links.map(([key, label, href]) => <a class:list={[{ active: active === key }]} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined}>{label}</a>)}</div>
+          <div>{group.links.map(([key, label, href]) => <a class:list={[{ active: active === key }]} href={withTrailingSlash(href)} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined}>{label}</a>)}</div>
         </div>)}
       </section>
       <section class="site-more-preview" aria-label="Материалы раздела">
         {moreGroups.map((group, index) => <div class:list={['site-more-preview-set', { 'is-active': index === 0 }]} data-more-preview={index} aria-hidden={index === 0 ? 'false' : 'true'} inert={index !== 0}>
-          {group.preview.map((item) => <a href={item.href}><img src={item.src} alt={item.alt} loading="lazy" /><span>{item.label}</span></a>)}
+          {group.preview.map((item) => <a href={withTrailingSlash(item.href)}><img src={item.src} alt={item.alt} loading="lazy" /><span>{item.label}</span></a>)}
         </div>)}
       </section>
     </div>
@@ -113,17 +114,17 @@ const moreGroups = [
   <div class="site-menu" id="site-menu" aria-hidden="true" inert>
     <div class="site-menu-inner">
       <nav class="site-menu-primary" aria-label="Основные разделы">
-        {primary.map(([key, label, href]) => <a class:list={[{ active: active === key }]} href={href}><span>{label}</span></a>)}
+        {primary.map(([key, label, href]) => <a class:list={[{ active: active === key }]} href={withTrailingSlash(href)}><span>{label}</span></a>)}
       </nav>
       <div class="site-menu-groups">
         {moreGroups.map((group) => <section>
           <p>{group.title}</p>
           <nav aria-label={group.title}>
-            {group.links.map(([key, label, href]) => <a class:list={[{ active: active === key }]} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined}>{label}</a>)}
+            {group.links.map(([key, label, href]) => <a class:list={[{ active: active === key }]} href={withTrailingSlash(href)} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined}>{label}</a>)}
           </nav>
         </section>)}
       </div>
-      <div class="site-menu-bottom"><a href="/contacts">Написать нам</a></div>
+      <div class="site-menu-bottom"><a href="/contacts/">Написать нам</a></div>
     </div>
   </div>
 </header>

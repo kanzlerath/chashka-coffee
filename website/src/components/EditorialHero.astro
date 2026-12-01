@@ -8,6 +8,7 @@ interface Props {
   actionLabel?: string
   actionHref?: string
 }
+import { withTrailingSlash } from '../lib/urls'
 
 const { title, image, alt, description, eyebrow, actionLabel, actionHref } = Astro.props
 const [scriptLine, ...mainLines] = title.split(/\r?\n/).filter(Boolean)
@@ -23,7 +24,7 @@ const [scriptLine, ...mainLines] = title.split(/\r?\n/).filter(Boolean)
     </h1>
     {eyebrow && <p class="editorial-hero-eyebrow">{eyebrow}</p>}
     <p class="editorial-hero-description">{description}</p>
-    {actionLabel && actionHref && <a href={actionHref}>{actionLabel}</a>}
+    {actionLabel && actionHref && <a href={withTrailingSlash(actionHref)}>{actionLabel}</a>}
   </div>
 </section>
 

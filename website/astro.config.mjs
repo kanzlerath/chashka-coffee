@@ -33,6 +33,7 @@ import { resolve } from 'node:path';
 //      freshness instead.
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL,
+  trailingSlash: 'always',
   outDir: process.env.WEBSITE_BUILD_OUT_DIR
     ? resolve(process.env.WEBSITE_BUILD_OUT_DIR)
     : undefined,
