@@ -25,7 +25,7 @@ export type FooterContact = z.infer<typeof footerContactSchema>
 
 export const defaultContactCards: ContactCard[] = [
   { title: 'Банкеты и события', phone: '+7 (383) 123-20-20', email: 'events@chashkacoffee.ru', hours: 'Ежедневно · 10:00–21:00' },
-  { title: 'Десерты', phone: '+7 (383) 123-20-20', email: 'sbis-ivanov@denisivanov.ru', hours: 'Ежедневно · 09:00–21:00' },
+  { title: 'Десерты', phone: '+7 (383) 123-20-20', email: 'sbis-gavrilchik@denisivanov.ru', hours: 'Ежедневно · 09:00–21:00' },
   { title: 'Франшиза', phone: '+7 (383) 123-20-20', email: 'franchise@chashkacoffee.ru', hours: 'Пн–Пт · 09:00–18:00' },
   { title: 'Вакансии', phone: '+7 (383) 123-20-20', email: 'team@chashkacoffee.ru', hours: 'Пн–Пт · 10:00–18:00' },
 ]
