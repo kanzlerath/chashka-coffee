@@ -14,7 +14,7 @@ const heroImage = page?.heroImageUrl ?? '/images/restaurants-hero.png'
 const photos = resolveFranchiseImages(page?.images)
 ---
 
-<PageShell title="Франшиза" description="Франшиза Чашка кофе: форматы от 5 м², паушальный взнос от 1 млн рублей, роялти 5% и поддержка на каждом этапе." active="franchise" image={heroImage}>
+<PageShell title="Франшиза" description="Франшиза Чашка кофе: форматы от 5 м², паушальный взнос от 1 млн рублей, роялти 5% и поддержка на каждом этапе." active="franchise" breadcrumbLabel="Франшиза" image={heroImage}>
   <section class="franchise-hero">
     <img src={heroImage} alt="Интерьер Чашки кофе" fetchpriority="high" />
     <div class="franchise-hero-shade" aria-hidden="true"></div>
@@ -36,12 +36,12 @@ const photos = resolveFranchiseImages(page?.images)
     <h2>Не просто кофе.<br /><em>Городская привычка.</em></h2>
     <div>
       <p>В 2003 году первая «Чашка кофе» открылась в аэропорту Толмачёво. Сегодня в сети 17 точек. В одних гости берут кофе перед вылетом, в других садятся за стол и заказывают завтрак.</p>
-      <p>За сетью стоит ГК «Рестораны Дениса Иванова». Команда открывает и ведёт рестораны разных форматов. У «Чашки кофе» есть своё кондитерское производство и обжарка в Новосибирске.</p>
+      <p>ГК «Рестораны Дениса Иванова» управляет городскими кофейнями и точками в аэропорту. Мы передаём партнёрам по франшизе рецептуры и обучаем сотрудников. Кофе обжариваем сами в Новосибирске, там же работает наше кондитерское производство.</p>
     </div>
   </section>
 
   <section class="franchise-formats">
-    <header><h2>Три масштаба.<br />Один характер.</h2><p>Начните с места. Сколько времени есть у гостя, захочет ли он присесть и получится ли разместить кухню?</p></header>
+    <header><h2>Три масштаба.<br />Один характер.</h2><p>Какой формат выбрать, чтобы открыть кофейню по франшизе? Оцените поток гостей утром и в обед. Сколько человек возьмут кофе с собой, а сколько захотят присесть?</p></header>
     <div>
       {formats.map(({ title, area, fee, description, planning }, index) => <article>
         <span>0{index + 1}</span>
@@ -106,8 +106,8 @@ const photos = resolveFranchiseImages(page?.images)
 
   <section class="chapter economy">
     <header>
-      <h2>Экономика<br /><em>открытия кофейни</em></h2>
-      <p>Паушальный взнос от 1 млн ₽ — часть стартового бюджета. Полную стоимость открытия считаем для конкретного помещения и формата.</p>
+      <h2>Стоимость франшизы <em>и запуска кофейни</em></h2>
+      <p>Паушальный взнос составляет от 1 до 1,5 млн ₽. Чтобы оценить весь бюджет открытия, нужно знать площадь помещения, состояние коммуникаций и состав оборудования.</p>
       <a class="inquiry" href="#franchise-form">Обсудить расчёт</a>
     </header>
     <dl>
@@ -191,6 +191,9 @@ const photos = resolveFranchiseImages(page?.images)
 </script>
 
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.public-scroll-locked):has(#franchise-form:target)) { scroll-behavior: smooth }
+  }
   .franchise-hero{position:relative;isolation:isolate;min-height:calc(100svh - 126px);overflow:hidden;border-radius:var(--radius);background:#172d24;color:#fff}.franchise-hero>img,.franchise-hero-shade{position:absolute;inset:0;width:100%;height:100%}.franchise-hero>img{z-index:-2;object-fit:cover;animation:franchise-image-in 1.15s cubic-bezier(.22,1,.36,1) both}.franchise-hero-shade{z-index:-1;background:linear-gradient(90deg,rgba(15,35,26,.96) 0%,rgba(15,35,26,.84) 35%,rgba(15,35,26,.2) 72%),linear-gradient(0deg,rgba(15,35,26,.42),transparent 55%)}.franchise-hero-copy{max-width:870px;animation:franchise-copy-in .75s .14s cubic-bezier(.22,1,.36,1) both}.franchise-hero h1{white-space:pre-line;overflow-wrap:anywhere;max-width:860px!important;margin:0;color:#fff!important;font-size:clamp(63px,7vw,118px)!important;line-height:.92!important}.franchise-hero-copy>p{max-width:570px;margin:27px 0 0;color:#e0e7e1;font-size:15px;line-height:1.62}.franchise-hero a{display:inline-flex;min-height:50px;align-items:center;margin-top:30px;padding:0 22px;border-radius:var(--radius);background:var(--lime);color:var(--moss);font-size:12px;font-weight:800;text-decoration:none;transition:background-color .2s ease,transform .2s ease}.franchise-hero a:hover{background:#d0e577;transform:translateY(-2px)}.franchise-hero a:focus-visible{outline:3px solid #fff;outline-offset:3px}
   .franchise-ledger{display:grid;grid-template-columns:1.15fr repeat(3,1fr);margin-top:14px;border-radius:var(--radius);background:#ede9e2;overflow:hidden}.franchise-ledger article{display:flex;min-height:240px;padding:clamp(25px,3vw,44px);border-left:1px solid rgba(35,30,27,.12);flex-direction:column}.franchise-ledger article:first-child{border-left:0;background:var(--lime);color:var(--moss)}.franchise-ledger strong{font-size:clamp(35px,4vw,62px);font-weight:800;line-height:.9;letter-spacing:-.075em}.franchise-ledger .ledger-main strong{font-size:clamp(83px,9vw,145px)}.franchise-ledger span{margin-top:auto;font-size:12px;font-weight:700;line-height:1.45}
   .franchise-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);align-items:end;gap:clamp(45px,8vw,135px);padding:clamp(110px,13vw,200px) var(--content-gutter)}.franchise-intro h2{margin:0;font-size:clamp(51px,6vw,98px)}.franchise-intro h2 em{font-family:'21Cent',serif;font-weight:400}.franchise-intro>div{display:grid;gap:22px;padding-bottom:6px}.franchise-intro p{max-width:520px;margin:0;color:var(--muted);font-size:14px;line-height:1.72}
