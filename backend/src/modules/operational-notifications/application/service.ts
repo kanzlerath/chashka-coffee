@@ -155,7 +155,7 @@ const leadNotificationTitles: Record<Exclude<OperationalNotificationEvent, 'COFF
 }
 
 const metadataLabels: Record<string, string> = {
-  vacancy: 'Вакансия', restaurant: 'Заведение', address: 'Адрес', subject: 'Тема', product: 'Торт',
+  vacancy: 'Вакансия', restaurant: 'Заведение', address: 'Адрес', subject: 'Тема', franchiseFormat: 'Формат кофейни', product: 'Торт',
 }
 
 function deliveryErrorMessage(error: unknown) {

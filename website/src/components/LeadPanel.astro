@@ -7,12 +7,13 @@ interface Props {
   description?: string
   type: 'CONTACT' | 'RESERVATION' | 'FRANCHISE' | 'BANQUET' | 'CAKE' | 'JOB'
   submitLabel?: string
+  franchiseFormats?: { value: string; label: string }[]
   subjectLabel?: string
   source?: string
   compactTitle?: boolean
 }
 
-const { id, title, description, type, submitLabel, subjectLabel, source, compactTitle = false } = Astro.props
+const { id, title, description, type, submitLabel, franchiseFormats, subjectLabel, source, compactTitle = false } = Astro.props
 const titleLines = title.split(/\r?\n/).filter(Boolean)
 ---
 
@@ -21,7 +22,7 @@ const titleLines = title.split(/\r?\n/).filter(Boolean)
     <h2>{titleLines.map((line, index) => <>{line}{index < titleLines.length - 1 && <br />}</>)}</h2>
     {description && <p>{description}</p>}
   </div>
-  <LeadForm {type} {submitLabel} {subjectLabel} {source} />
+  <LeadForm {type} {submitLabel} {subjectLabel} {source} {franchiseFormats} />
 </section>
 
 <style>

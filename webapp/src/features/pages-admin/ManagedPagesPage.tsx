@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { managedPageKeySchema, managedPageListResponseSchema, managedPageResponseSchema, upsertManagedPageRequestSchema, type AppChoice, type CoffeeTaste, type ManagedPage, type ManagedPageImage, type ManagedPageKey, type UpsertManagedPageRequest } from '@chashka-coffee/contracts'
+import { resolveFranchiseHero, resolveFranchiseImages, managedPageKeySchema, managedPageListResponseSchema, managedPageResponseSchema, upsertManagedPageRequestSchema, type AppChoice, type CoffeeTaste, type ManagedPage, type ManagedPageImage, type ManagedPageKey, type UpsertManagedPageRequest } from '@chashka-coffee/contracts'
 import { Link } from '@tanstack/react-router'
 
 import { AdminDraftRecovery, AdminField, AdminFormIntro, AdminPageHeader } from '@/components/admin'
@@ -22,7 +22,7 @@ const heroDefaults: Partial<Record<ManagedPageKey, Pick<UpsertManagedPageRequest
   LOYALTY: { heroTitle: 'Любимое\nвозвращается', heroDescription: 'Показывайте электронную карту при каждом заказе — и часть стоимости вернётся бонусами на следующий визит.', heroImageUrl: '/images/home-morning-v2.png' },
   APP: { heroTitle: 'Вся «Чашка»\nв вашем телефоне', heroDescription: 'Заказывайте и оплачивайте онлайн, копите бонусы, возвращайтесь к любимым блюдам и узнавайте о новом раньше всех.', heroImageUrl: '/images/app/hero.webp' },
   CERTIFICATES: { heroTitle: 'Подарок,\nкоторый выбирают сами', heroDescription: 'Кофе утром, любимый десерт или долгий ужин — подарите повод прийти в «Чашку кофе» за своим моментом.', heroImageUrl: '/images/certificate-paper-a6.png' },
-  FRANCHISE: { heroTitle: 'Открывайте\nместо, куда\nхочется вернуться', heroDescription: 'Не просто точку с кофе — живой ресторан с характером, понятной моделью и поддержкой на каждом шаге.', heroImageUrl: '/images/restaurants-hero.png' },
+  FRANCHISE: { ...resolveFranchiseHero(), heroImageUrl: '/images/restaurants-hero.png' },
   JOBS: { heroTitle: 'Работа\nсо вкусом к людям', heroDescription: 'Ищем внимательных людей, которым важны гости, команда и хорошо сделанная работа.', heroImageUrl: '/images/home-hero-v1.png' },
   BANQUETS: { heroTitle: 'Соберём\nваш повод', heroDescription: 'Семейный праздник, важный ужин или встреча команды — выберите место, а мы поможем с деталями.', heroImageUrl: '/images/restaurants-hero.png' },
 }
@@ -33,7 +33,6 @@ const pageImageDefaults: Partial<Record<ManagedPageKey, ManagedPageImage[]>> = {
   DELIVERY: [{ id: 'app-order-screen', label: 'Экран приложения в блоке заказа', imageUrl: '/images/app/order-screen.webp', imageAlt: 'Экран заказа в приложении Чашка кофе' }],
   JOBS: [{ id: 'team', label: 'Блок о команде', imageUrl: '/images/stock/jobs-team.jpg', imageAlt: 'Команда бариста за стойкой' }],
   BANQUETS: [{ id: 'gathering', label: 'История о событии', imageUrl: '/images/stock/banquets-gathering.jpg', imageAlt: 'Гости за праздничным столом' }],
-  FRANCHISE: [{ id: 'roastery', label: 'Блок о собственной обжарке', imageUrl: '/images/stock/franchise-roastery.jpg', imageAlt: 'Обжарка кофе Чашки кофе' }],
 }
 
 const mergedPageImages = (key: ManagedPageKey, saved: ManagedPageImage[] | undefined) => (pageImageDefaults[key] ?? []).map((fallback) => saved?.find((image) => image.id === fallback.id) ?? fallback)
@@ -72,12 +71,14 @@ function pageDraft(key: ManagedPageKey, page?: ManagedPage): UpsertManagedPageRe
   return {
     key,
     title: page?.title ?? labels[key],
-    heroTitle: page?.heroTitle ?? hero.heroTitle,
-    heroDescription: page?.heroDescription ?? hero.heroDescription,
+    ...(key === 'FRANCHISE' ? resolveFranchiseHero(page) : {
+      heroTitle: page?.heroTitle ?? hero.heroTitle,
+      heroDescription: page?.heroDescription ?? hero.heroDescription,
+    }),
     heroImageUrl: page?.heroImageUrl ?? hero.heroImageUrl,
     coffeeTastes: key === 'COFFEE' ? page?.coffeeTastes ?? defaultCoffeeTastes : null,
     appChoices: key === 'APP' ? page?.appChoices ?? defaultAppChoices : null,
-    images: mergedPageImages(key, page?.images),
+    images: key === 'FRANCHISE' ? Object.values(resolveFranchiseImages(page?.images)) : mergedPageImages(key, page?.images),
     blocks: page?.blocks ?? [],
   }
 }

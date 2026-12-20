@@ -18,6 +18,19 @@ describe('OperationalNotificationService', () => {
     expect(repository.sent).toEqual(['recipient-1'])
   })
 
+  test('includes the selected franchise format without losing the city or comment', async () => {
+    const repository = fakeRepository(['FRANCHISE_REQUEST'])
+    const messages: string[] = []
+    const service = createService(repository, { listCandidates: async () => [], sendMessage: async (_, text) => { messages.push(text) } })
+    await service.notifyLead({
+      ...jobLead(), type: 'FRANCHISE', message: 'Есть помещение',
+      metadata: { source: 'franchise-page', subject: 'Томск', franchiseFormat: 'Кофейня с кухней' },
+    })
+    expect(messages[0]).toContain('Формат кофейни: Кофейня с кухней')
+    expect(messages[0]).toContain('Томск')
+    expect(messages[0]).toContain('Есть помещение')
+  })
+
   test('routes the footer form separately from the contacts page', async () => {
     const repository = fakeRepository()
     const service = createService(repository, { listCandidates: async () => [], sendMessage: async () => {} })
@@ -55,9 +68,9 @@ function createService(repository: ReturnType<typeof fakeRepository>, gateway: T
   return new OperationalNotificationService({ repository, gateway, botUsername: 'chashka_bot', now: () => new Date('2026-08-06T10:00:00.000Z') })
 }
 
-function fakeRepository() {
+function fakeRepository(eventTypes: OperationalNotificationEvent[] = ['JOB_APPLICATION']) {
   const recipient: TelegramRecipient = {
-    id: 'recipient-1', name: 'Анна', chatId: '123', username: 'anna', eventTypes: ['JOB_APPLICATION'], isActive: true,
+    id: 'recipient-1', name: 'Анна', chatId: '123', username: 'anna', eventTypes, isActive: true,
     lastSentAt: null, lastError: null, createdAt: '2026-08-06T09:00:00.000Z', updatedAt: '2026-08-06T09:00:00.000Z',
   }
   const requestedEvents: OperationalNotificationEvent[] = []

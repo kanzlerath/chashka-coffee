@@ -103,6 +103,7 @@ export function createAmoCrmClient(env: AppEnv) {
       const noteText = [
         'Заявка с сайта «Чашка кофе»',
         metadata.subject && `Город: ${metadata.subject}`,
+        metadata.franchiseFormat && `Формат кофейни: ${metadata.franchiseFormat}`,
         lead.message && `Комментарий: ${lead.message}`,
         ...attributionLines,
       ].filter(Boolean).join('\n')

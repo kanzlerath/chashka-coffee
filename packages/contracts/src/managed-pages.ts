@@ -68,3 +68,26 @@ export const upsertManagedPageRequestSchema = managedPageSchema.omit({ id: true,
 export type UpsertManagedPageRequest = z.infer<typeof upsertManagedPageRequestSchema>
 export const managedPageListResponseSchema = z.object({ pages: z.array(managedPageSchema) })
 export const managedPageResponseSchema = z.object({ page: managedPageSchema })
+
+// Previously the editor persisted its initial copy even when only the photo changed.
+export function resolveFranchiseHero(page?: Partial<Pick<ManagedPage, 'heroTitle' | 'heroDescription'>> | null) {
+  const title = page?.heroTitle
+  const description = page?.heroDescription
+  return {
+    heroTitle: !title || title.replace(/\s+/g, ' ') === 'Открывайте место, куда хочется вернуться'
+      ? 'Франшиза кофейни\n«Чашка кофе»'
+      : title,
+    heroDescription: !description || description === 'Не просто точку с кофе — живой ресторан с характером, понятной моделью и поддержкой на каждом шаге.'
+      ? 'Откройте кофейню с готовым меню, технологиями кухни и кофе нашей обжарки. Поможем оценить помещение, обучить команду и наладить работу после открытия.'
+      : description,
+  }
+}
+
+export function resolveFranchiseImages(saved: ManagedPageImage[] = []) {
+  const photo = (fallback: ManagedPageImage) => saved.find(image => image.id === fallback.id) ?? fallback
+  return {
+    roastery: photo({ id: 'roastery', label: 'Блок о собственной обжарке', imageUrl: '/images/stock/franchise-roastery.jpg', imageAlt: 'Обжарка кофе Чашки кофе' }),
+    project: photo({ id: 'project', label: 'От идеи до готового ресторана', imageUrl: '/images/franchise/design.jpg', imageAlt: 'Команда за изучением плана помещения' }),
+    support: photo({ id: 'support', label: 'До открытия. И дальше — вместе', imageUrl: '/images/franchise/kitchen.jpg', imageAlt: 'Повара за работой на кухне ресторана' }),
+  }
+}

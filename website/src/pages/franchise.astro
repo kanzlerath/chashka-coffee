@@ -2,34 +2,16 @@
 import PageShell from '../layouts/PageShell.astro'
 import LeadPanel from '../components/LeadPanel.astro'
 import ContentBlocks from '../components/ContentBlocks.astro'
-import { getManagedPage, managedPageImage } from '../lib/public-api'
+import { getManagedPage } from '../lib/public-api'
 import { franchiseHistory } from '../lib/franchise-history'
 
+import { resolveFranchiseHero, resolveFranchiseImages } from '@chashka-coffee/contracts'
+import { advantages, formats, projectCycle, questions, stages, support } from '../lib/franchise'
+
 const page = await getManagedPage('FRANCHISE')
-const heroTitle = page?.heroTitle ?? 'Зарабатывайте до 1,5 млн ₽\nежемесячно\nна кофе.'
-const heroDescription = page?.heroDescription ?? 'Открывайте «Чашку кофе» в любом городе с подходящей локацией: готовая бизнес-модель, собственная обжарка, поддержка запуска и форматы разного масштаба.'
+const { heroTitle, heroDescription } = resolveFranchiseHero(page)
 const heroImage = page?.heroImageUrl ?? '/images/restaurants-hero.png'
-const roasteryImage = managedPageImage(page, 'roastery', { imageUrl: '/images/stock/franchise-roastery.jpg', imageAlt: 'Работа с зерном у кофейного ростера' })
-const formats = [
-  ['01', 'Кофейня без посадочных мест', '5–20 м²', 'паушальный взнос 1 млн ₽ · роялти 5%', 'Компактный формат для деловых центров, транспортных узлов и пространств с быстрым трафиком.'],
-  ['02', 'Кофейня с посадочными местами', '20–60 м²', 'паушальный взнос 1,25 млн ₽ · роялти 5%', 'Городской формат с кофе, выпечкой и понятным меню — для встреч, работы и короткой паузы.'],
-  ['03', 'Кофейня с кухней', 'от 60 м²', 'паушальный взнос 1,5 млн ₽ · роялти 5%', 'Полный ресторанный опыт: завтраки, горячая кухня, десерты и длинный день гостя.'],
-]
-const support = [
-  'Оценка города и будущей локации',
-  'Анализ трафика',
-  'Проектирование пространства в стиле сети',
-  'Оборудование, поставщики и закупки',
-  'Готовое меню, рецептуры и стандарты сервиса',
-  'Обучение партнёра, управляющего и команды',
-  'Маркетинговые материалы и сопровождение запуска',
-]
-const stages = [
-  ['01', 'Знакомимся', 'Обсуждаем город, ожидания и подходящий формат.'],
-  ['02', 'Считаем', 'Проверяем локацию и собираем финансовую модель под неё.'],
-  ['03', 'Готовим', 'Проектируем, комплектуем, обучаем и выстраиваем процессы.'],
-  ['04', 'Открываем', 'Путь от заявки до открытия занимает ориентировочно 3 месяца.'],
-]
+const photos = resolveFranchiseImages(page?.images)
 ---
 
 <PageShell title="Франшиза" description="Франшиза Чашка кофе: форматы от 5 м², паушальный взнос от 1 млн рублей, роялти 5% и поддержка на каждом этапе." active="franchise" image={heroImage}>
@@ -37,9 +19,9 @@ const stages = [
     <img src={heroImage} alt="Интерьер Чашки кофе" fetchpriority="high" />
     <div class="franchise-hero-shade" aria-hidden="true"></div>
     <div class="franchise-hero-copy">
-      <h1>{heroTitle.split(/\r?\n/).map((line, index, lines) => <>{line}{index < lines.length - 1 && <br />}</>)}</h1>
+      <h1>{heroTitle}</h1>
       <p>{heroDescription}</p>
-      <a href="#franchise-form">Получить презентацию</a>
+      <a href="#franchise-form" data-presentation>Получить презентацию</a>
     </div>
   </section>
 
@@ -52,18 +34,32 @@ const stages = [
 
   <section class="franchise-intro">
     <h2>Не просто кофе.<br /><em>Городская привычка.</em></h2>
-    <div><p>С 2003 года «Чашка кофе» развивает рестораны, аэропортовые и городские форматы. Сегодня сеть объединяет 17 точек с узнаваемым продуктом и собственным взглядом на гостеприимство.</p><p>Партнёру передаём не логотип и папку инструкций, а готовую систему: продукт, пространство, обжарку, обучение, закупки и поддержку запуска.</p></div>
+    <div>
+      <p>В 2003 году первая «Чашка кофе» открылась в аэропорту Толмачёво. Сегодня в сети 17 точек. В одних гости берут кофе перед вылетом, в других садятся за стол и заказывают завтрак.</p>
+      <p>За сетью стоит ГК «Рестораны Дениса Иванова». Команда открывает и ведёт рестораны разных форматов. У «Чашки кофе» есть своё кондитерское производство и обжарка в Новосибирске.</p>
+    </div>
   </section>
 
   <section class="franchise-formats">
-    <header><h2>Три масштаба.<br />Один характер.</h2><p>Формат выбирается не по картинке, а по потенциалу места, сценарию гостя и экономике конкретной локации.</p></header>
+    <header><h2>Три масштаба.<br />Один характер.</h2><p>Начните с места. Сколько времени есть у гостя, захочет ли он присесть и получится ли разместить кухню?</p></header>
     <div>
-      {formats.map(([number, title, area, investment, description]) => <article>
-        <span>{number}</span>
+      {formats.map(({ title, area, fee, description, planning }, index) => <article>
+        <span>0{index + 1}</span>
         <h3>{title}</h3>
-        <div class="format-metrics"><strong>{area}</strong><strong>{investment}</strong></div>
+        <div class="format-metrics"><strong>{area}</strong><strong>Взнос {fee} · роялти 5%</strong></div>
         <p>{description}</p>
-        <a href="#franchise-form">Обсудить формат</a>
+        <details><summary>Планировка и развитие</summary><p>{planning}</p></details>
+        <a href="#franchise-form" data-format={title}>Обсудить формат</a>
+      </article>)}
+    </div>
+  </section>
+
+  <section class="chapter perks">
+    <h2>Почему стоит открыть<br /><em>«Чашку кофе»</em></h2>
+    <div>
+      {advantages.map(([title, copy, path]) => <article>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={path} /></svg>
+        <h3>{title}</h3><p>{copy}</p>
       </article>)}
     </div>
   </section>
@@ -73,13 +69,34 @@ const stages = [
       <h2><em>Собственное</em><br />обжарочное<br />производство</h2>
       <p>Зерно обжариваем на собственном производстве в центре Новосибирска — на ростере Giesen объёмом 15 кг.</p>
       <p>Работаем с зерном из Колумбии, Эфиопии, Бразилии и других стран. Для каждого сорта подбираем свой профиль обжарки, чтобы раскрыть его вкус и аромат.</p>
+      <p>Своя обжарка помогает контролировать качество зерна и поддерживать единый вкус напитков во всех кофейнях сети.</p>
     </div>
-    <figure><img src={roasteryImage.imageUrl} alt={roasteryImage.imageAlt} loading="lazy" /></figure>
+    <figure><img src={photos.roastery.imageUrl} alt={photos.roastery.imageAlt} loading="lazy" /></figure>
   </section>
 
-  <section class="franchise-support">
-    <header><h2>До открытия.<br />И дальше —<br /><em>вместе.</em></h2><p>Партнёр получает маршрут запуска и доступ к опыту команды, которая сама управляет ресторанами разных форматов. После открытия продолжаем сопровождение партнёров.</p></header>
-    <ol>{support.map((item, index) => <li><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></li>)}</ol>
+  <section class="chapter project">
+    <div>
+      <h2>От идеи до<br /><em>готового ресторана</em></h2>
+      <p>В совместных проектах «Стадия Р» отвечает за инженерную часть, проектирование и строительство. ГК «Рестораны Дениса Иванова» разрабатывает концепцию и организует работу ресторана.</p>
+      <ol>
+        {projectCycle.map(([title, copy]) => <li><h3>{title}</h3><p>{copy}</p></li>)}
+      </ol>
+      <p><strong>Состав работ и стоимость услуг для вашей кофейни обсуждаются отдельно.</strong></p>
+      <a class="inquiry" href="#franchise-form">Обсудить проект</a>
+    </div>
+    <img src={photos.project.imageUrl} alt={photos.project.imageAlt} loading="lazy" />
+  </section>
+
+  <section class="chapter partner">
+    <img src={photos.support.imageUrl} alt={photos.support.imageAlt} loading="lazy" />
+    <div>
+      <h2>До открытия.<br />И дальше — <em>вместе.</em></h2>
+      <div>
+        {support.map(({ title, items }) => <article>
+          <h3>{title}</h3><ul>{items.map(item => <li>{item}</li>)}</ul>
+        </article>)}
+      </div>
+    </div>
   </section>
 
   <section class="franchise-history">
@@ -87,40 +104,176 @@ const stages = [
     <div>{franchiseHistory.map(([year, event]) => <article><span>{year}</span><p>{event}</p></article>)}</div>
   </section>
 
+  <section class="chapter economy">
+    <header>
+      <h2>Экономика<br /><em>открытия кофейни</em></h2>
+      <p>Паушальный взнос от 1 млн ₽ — часть стартового бюджета. Полную стоимость открытия считаем для конкретного помещения и формата.</p>
+      <a class="inquiry" href="#franchise-form">Обсудить расчёт</a>
+    </header>
+    <dl>
+      <dt>Вложения до открытия</dt>
+      <dd>Паушальный взнос, ремонт и инженерные работы, оборудование, мебель, интерьер, первая закупка продуктов и расходы на запуск.</dd>
+      <dt>Ежемесячные расходы</dt>
+      <dd>Аренда, зарплаты, продукты, коммунальные платежи, хозяйственные расходы и роялти 5%. Маркетингового сбора нет, расходы на местное продвижение учитываем отдельно.</dd>
+      <dt>Выручка и прибыль</dt>
+      <dd>Умножаем средний чек на число заказов за месяц. Учитываем долю затрат на продукты в выручке (food cost) и вычитаем все операционные расходы, чтобы оценить прибыль.</dd>
+      <dt>Срок окупаемости</dt>
+      <dd>Смотрим, когда накопленный денежный поток покроет вложения. На прогноз влияют стоимость ремонта, посещаемость и темп роста продаж.</dd>
+    </dl>
+  </section>
+
   <section class="franchise-stages">
-    <header><h2>От первого разговора<br />до первого гостя.</h2><p>Ориентир по запуску — 3 месяца. Формат и бюджет зависят от потенциала города и готовности помещения.</p></header>
-    <div>{stages.map(([number, title, description]) => <article><span>{number}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
+    <header><h2>От первого разговора<br />до первого гостя.</h2><p>Ориентир для запуска кофейни — 3 месяца. Срок зависит от формата, готовности помещения и особенностей проекта.</p></header>
+    <div>{stages.map(([title, description], index) => <article><span>0{index + 1}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
+  </section>
+
+  <section class="chapter questions">
+    <h2>Часто задаваемые<br /><em>вопросы</em></h2>
+    <div>{questions.map(([question, answer]) => <details><summary>{question}</summary><div class="answer"><p>{answer}</p></div></details>)}</div>
   </section>
 
   {page && <div class="franchise-managed"><ContentBlocks blocks={page.blocks} /></div>}
 
   <LeadPanel
     id="franchise-form"
-    title="Давайте\nпосчитаем\nвашу точку"
+    title="Обсудим открытие вашей «Чашки кофе»"
+    compactTitle
+    description="Оставьте заявку. Менеджер свяжется с вами лично, чтобы передать презентацию, обсудить условия франшизы и подходящие форматы для вашего города."
     type="FRANCHISE"
     submitLabel="Получить презентацию"
     subjectLabel="Город для открытия"
     source="franchise-page"
+    franchiseFormats={formats.map(({ title, option }) => ({ value: title, label: option }))}
   />
 </PageShell>
 
+<script>
+  const choice = document.querySelector<HTMLSelectElement>('#franchise-form select[name="franchiseFormat"]')
+  document.querySelectorAll<HTMLAnchorElement>('.franchise-formats a[data-format]').forEach(link => {
+    link.addEventListener('click', () => {
+      if (choice) choice.value = link.dataset.format ?? ''
+    })
+  })
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  document.querySelectorAll<HTMLDetailsElement>('.questions details').forEach(details => {
+    const summary = details.querySelector('summary')
+    const answer = details.querySelector<HTMLElement>('.answer')
+    if (!summary || !answer?.animate) return
+
+    let animation: Animation | undefined
+    summary.addEventListener('click', event => {
+      if (reducedMotion.matches) {
+        animation?.cancel()
+        animation = undefined
+        return
+      }
+      event.preventDefault()
+      if (animation) {
+        animation.reverse()
+        return
+      }
+
+      const opening = !details.open
+      details.open = true
+      const collapsed = { height: '0px', opacity: 0 }
+      const expanded = { height: `${answer.scrollHeight}px`, opacity: 1 }
+      animation = answer.animate(opening ? [collapsed, expanded] : [expanded, collapsed], {
+        duration: 280, easing: 'cubic-bezier(.25,.75,.3,1)',
+      })
+      animation.onfinish = () => {
+        if (!animation) return
+        details.open = animation.playbackRate > 0 ? opening : !opening
+        animation = undefined
+      }
+    })
+  })
+</script>
+
 <style>
-  .franchise-hero{position:relative;isolation:isolate;min-height:calc(100svh - 126px);overflow:hidden;border-radius:var(--radius);background:#172d24;color:#fff}.franchise-hero>img,.franchise-hero-shade{position:absolute;inset:0;width:100%;height:100%}.franchise-hero>img{z-index:-2;object-fit:cover;animation:franchise-image-in 1.15s cubic-bezier(.22,1,.36,1) both}.franchise-hero-shade{z-index:-1;background:linear-gradient(90deg,rgba(15,35,26,.96) 0%,rgba(15,35,26,.84) 35%,rgba(15,35,26,.2) 72%),linear-gradient(0deg,rgba(15,35,26,.42),transparent 55%)}.franchise-hero-copy{position:absolute;right:var(--content-gutter);bottom:clamp(40px,6vw,90px);left:var(--content-gutter);max-width:870px;animation:franchise-copy-in .75s .14s cubic-bezier(.22,1,.36,1) both}.franchise-hero h1{max-width:860px!important;margin:0;color:#fff!important;font-size:clamp(63px,7vw,118px)!important;line-height:.78!important}.franchise-hero-copy>p{max-width:570px;margin:27px 0 0;color:#e0e7e1;font-size:15px;line-height:1.62}.franchise-hero a{display:inline-flex;min-height:50px;align-items:center;margin-top:30px;padding:0 22px;border-radius:var(--radius);background:var(--lime);color:var(--moss);font-size:12px;font-weight:800;text-decoration:none;transition:background-color .2s ease,transform .2s ease}.franchise-hero a:hover{background:#d0e577;transform:translateY(-2px)}.franchise-hero a:focus-visible{outline:3px solid #fff;outline-offset:3px}.franchise-hero-sign{position:absolute;right:var(--content-gutter);bottom:clamp(38px,5vw,75px);display:flex;align-items:flex-end;gap:15px;text-align:right}.franchise-hero-sign span{font-size:clamp(56px,7vw,106px);font-weight:800;line-height:.7;letter-spacing:-.12em}.franchise-hero-sign em{font-family:'21Cent',serif;color:var(--lime);font-size:clamp(18px,2vw,30px);line-height:.72}
+  .franchise-hero{position:relative;isolation:isolate;min-height:calc(100svh - 126px);overflow:hidden;border-radius:var(--radius);background:#172d24;color:#fff}.franchise-hero>img,.franchise-hero-shade{position:absolute;inset:0;width:100%;height:100%}.franchise-hero>img{z-index:-2;object-fit:cover;animation:franchise-image-in 1.15s cubic-bezier(.22,1,.36,1) both}.franchise-hero-shade{z-index:-1;background:linear-gradient(90deg,rgba(15,35,26,.96) 0%,rgba(15,35,26,.84) 35%,rgba(15,35,26,.2) 72%),linear-gradient(0deg,rgba(15,35,26,.42),transparent 55%)}.franchise-hero-copy{max-width:870px;animation:franchise-copy-in .75s .14s cubic-bezier(.22,1,.36,1) both}.franchise-hero h1{white-space:pre-line;overflow-wrap:anywhere;max-width:860px!important;margin:0;color:#fff!important;font-size:clamp(63px,7vw,118px)!important;line-height:.92!important}.franchise-hero-copy>p{max-width:570px;margin:27px 0 0;color:#e0e7e1;font-size:15px;line-height:1.62}.franchise-hero a{display:inline-flex;min-height:50px;align-items:center;margin-top:30px;padding:0 22px;border-radius:var(--radius);background:var(--lime);color:var(--moss);font-size:12px;font-weight:800;text-decoration:none;transition:background-color .2s ease,transform .2s ease}.franchise-hero a:hover{background:#d0e577;transform:translateY(-2px)}.franchise-hero a:focus-visible{outline:3px solid #fff;outline-offset:3px}
   .franchise-ledger{display:grid;grid-template-columns:1.15fr repeat(3,1fr);margin-top:14px;border-radius:var(--radius);background:#ede9e2;overflow:hidden}.franchise-ledger article{display:flex;min-height:240px;padding:clamp(25px,3vw,44px);border-left:1px solid rgba(35,30,27,.12);flex-direction:column}.franchise-ledger article:first-child{border-left:0;background:var(--lime);color:var(--moss)}.franchise-ledger strong{font-size:clamp(35px,4vw,62px);font-weight:800;line-height:.9;letter-spacing:-.075em}.franchise-ledger .ledger-main strong{font-size:clamp(83px,9vw,145px)}.franchise-ledger span{margin-top:auto;font-size:12px;font-weight:700;line-height:1.45}
   .franchise-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);align-items:end;gap:clamp(45px,8vw,135px);padding:clamp(110px,13vw,200px) var(--content-gutter)}.franchise-intro h2{margin:0;font-size:clamp(51px,6vw,98px)}.franchise-intro h2 em{font-family:'21Cent',serif;font-weight:400}.franchise-intro>div{display:grid;gap:22px;padding-bottom:6px}.franchise-intro p{max-width:520px;margin:0;color:var(--muted);font-size:14px;line-height:1.72}
-  .franchise-formats{padding:0 0 14px}.franchise-formats header{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.55fr);align-items:end;gap:50px;padding:0 var(--content-gutter) 55px}.franchise-formats header h2{margin:0;font-size:clamp(50px,5.5vw,88px)}.franchise-formats header p{max-width:410px;margin:0 0 7px;color:var(--muted);font-size:13px;line-height:1.7}.franchise-formats>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.franchise-formats article{display:flex;min-height:470px;padding:clamp(25px,3vw,42px);border-radius:var(--radius);background:#e8e2d9;flex-direction:column;transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .25s ease}.franchise-formats article:nth-child(2){background:#dfe9d3}.franchise-formats article:nth-child(3){background:#d8e5df}.franchise-formats article:hover{z-index:1;background:#fff;transform:translateY(-7px)}.franchise-formats article>span{font-size:11px;font-weight:800}.franchise-formats h3{max-width:350px;margin:auto 0 15px;font-size:clamp(31px,3.2vw,50px);line-height:.9;letter-spacing:-.075em}.franchise-formats strong{font-size:12px}.franchise-formats article p{max-width:370px;margin:20px 0 0;color:var(--muted);font-size:12px;line-height:1.65}.franchise-formats article a{display:inline-flex;align-self:flex-start;margin-top:28px;padding-bottom:4px;border-bottom:1px solid currentColor;color:inherit;font-size:11px;font-weight:800;text-decoration:none}
-  .franchise-roastery{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);min-height:820px;overflow:hidden;border-radius:var(--radius);background:#24201d;color:#fff}.roastery-copy{display:flex;min-width:0;padding:clamp(48px,6.5vw,102px);flex-direction:column}.roastery-copy h2{margin:0;color:#fff;font-size:clamp(47px,5.2vw,84px);line-height:.84}.roastery-copy h2 em{font-family:'21Cent',serif;color:var(--lime);font-weight:400}.roastery-copy p{max-width:500px;margin:35px 0 0;color:#d9d2ca;font-size:13px;line-height:1.74}.roastery-copy p+p{margin-top:20px}.franchise-roastery figure{min-width:0;min-height:720px;margin:0;overflow:hidden}.franchise-roastery img{width:100%;height:100%;object-fit:cover;transition:transform .75s cubic-bezier(.22,1,.36,1)}.franchise-roastery:hover img{transform:scale(1.025)}
-  .franchise-support{display:grid;grid-template-columns:minmax(0,.85fr) minmax(360px,1.15fr);gap:clamp(60px,9vw,150px);padding:clamp(110px,13vw,195px) var(--content-gutter)}.franchise-support header{align-self:start;position:sticky;top:140px}.franchise-support h2{margin:0;font-size:clamp(51px,5.6vw,90px)}.franchise-support header p{max-width:470px;margin:28px 0 0;color:var(--muted);font-size:13px;line-height:1.72}.franchise-support ol{margin:0;padding:0;border-top:1px solid var(--line);list-style:none}.franchise-support li{display:grid;grid-template-columns:54px 1fr;gap:18px;padding:27px 0;border-bottom:1px solid var(--line);transition:padding-left .25s ease}.franchise-support li:hover{padding-left:10px}.franchise-support li span{font-size:10px;font-weight:800}.franchise-support li p{max-width:590px;margin:0;font-size:clamp(18px,2vw,28px);font-weight:700;line-height:1.25;letter-spacing:-.035em}
+  .franchise-formats{padding:0 0 14px}.franchise-formats header{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.55fr);align-items:end;gap:50px;padding:0 var(--content-gutter) 55px}.franchise-formats header h2{margin:0;font-size:clamp(50px,5.5vw,88px)}.franchise-formats header p{max-width:410px;margin:0 0 7px;color:var(--muted);font-size:13px;line-height:1.7}.franchise-formats>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.franchise-formats article{display:flex;min-height:470px;padding:clamp(25px,3vw,42px);border-radius:var(--radius);background:#e8e2d9;flex-direction:column;transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .25s ease}.franchise-formats article:nth-child(2){background:#dfe9d3}.franchise-formats article:nth-child(3){background:#d8e5df}.franchise-formats article:hover{z-index:1;background:#fff;transform:translateY(-7px)}.franchise-formats article>span{font-size:11px;font-weight:800}.franchise-formats h3{margin:48px 0 15px;font-size:clamp(27px,2.95vw,48px);line-height:1;letter-spacing:-.075em}.franchise-formats strong{font-size:12px}.franchise-formats article p{max-width:370px;margin:20px 0 0;color:var(--muted);font-size:14px;line-height:1.65}.franchise-formats article a{display:inline-flex;align-self:flex-start;margin-top:auto;padding:14px 0;border-bottom:1px solid currentColor;color:inherit;font-size:13px;font-weight:800;text-decoration:none}
+  .franchise-roastery{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);min-height:640px;overflow:hidden;border-radius:var(--radius);background:#24201d;color:#fff}.roastery-copy{display:flex;min-width:0;padding:clamp(40px,5vw,85px);flex-direction:column}.roastery-copy h2{margin:0;color:#fff;font-size:clamp(36px,4.1vw,68px);line-height:.84}.roastery-copy h2 em{font-family:'21Cent',serif;color:var(--lime);font-weight:400}.roastery-copy p{max-width:500px;margin:35px 0 0;color:#d9d2ca;font-size:13px;line-height:1.74}.roastery-copy p+p{margin-top:20px}.franchise-roastery figure{min-width:0;min-height:600px;margin:0;overflow:hidden}.franchise-roastery img{width:100%;height:100%;object-fit:cover;transition:transform .75s cubic-bezier(.22,1,.36,1)}.franchise-roastery:hover img{transform:scale(1.025)}
   .franchise-history{padding:clamp(70px,8vw,125px) var(--content-gutter);border-radius:var(--radius);background:var(--moss);color:#fff}.franchise-history header{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}.franchise-history h2{max-width:800px;margin:0;color:#fff;font-size:clamp(50px,5.7vw,91px)}.franchise-history header strong{padding-bottom:8px;color:var(--lime);font-family:'21Cent',serif;font-size:clamp(28px,3vw,46px);font-weight:400}.franchise-history>div{display:grid;grid-template-columns:repeat(3,1fr);margin-top:70px}.franchise-history article{min-height:235px;padding:22px 25px 22px 0;border-top:1px solid rgba(255,255,255,.23)}.franchise-history article:nth-child(n+4){border-bottom:1px solid rgba(255,255,255,.23)}.franchise-history article:nth-child(3n+2),.franchise-history article:nth-child(3n+3){padding-left:25px;border-left:1px solid rgba(255,255,255,.23)}.franchise-history article span{color:var(--lime);font-family:'21Cent',serif;font-size:clamp(47px,5vw,78px);font-style:italic}.franchise-history article p{max-width:310px;margin:65px 0 0;color:#d6dfd7;font-size:12px;line-height:1.62}
   .franchise-stages{padding:clamp(110px,13vw,190px) var(--content-gutter)}.franchise-stages header{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.55fr);align-items:end;gap:50px}.franchise-stages header h2{margin:0;font-size:clamp(50px,5.6vw,90px)}.franchise-stages header p{max-width:420px;margin:0 0 7px;color:var(--muted);font-size:13px;line-height:1.7}.franchise-stages>div{display:grid;grid-template-columns:repeat(4,1fr);margin-top:62px;border-top:1px solid var(--line)}.franchise-stages article{min-height:280px;padding:24px 24px 0 0;border-right:1px solid var(--line)}.franchise-stages article+article{padding-left:24px}.franchise-stages article:last-child{border-right:0}.franchise-stages article>span{font-size:11px;font-weight:800}.franchise-stages h3{margin:80px 0 0;font-size:clamp(23px,2.4vw,35px);letter-spacing:-.05em}.franchise-stages article p{max-width:300px;margin:17px 0 0;color:var(--muted);font-size:12px;line-height:1.65}.franchise-managed{margin-bottom:14px}
   @keyframes franchise-image-in{from{opacity:.7;transform:scale(1.04)}to{opacity:1;transform:none}}@keyframes franchise-copy-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-  @media(max-width:1000px){.franchise-hero{min-height:calc(100svh - 116px);margin:0 var(--mobile-gutter);border-radius:var(--radius)}.franchise-hero-copy{right:25px;bottom:32px;left:25px}.franchise-hero h1{max-width:620px!important;font-size:clamp(48px,12.5vw,64px)!important}.franchise-hero-copy>p{max-width:380px;font-size:13px}.franchise-hero-sign{display:none}.franchise-ledger{grid-template-columns:1fr 1fr;margin-right:var(--mobile-gutter);margin-left:var(--mobile-gutter)}.franchise-ledger article{min-height:210px}.franchise-ledger article:nth-child(3){border-left:0;border-top:1px solid rgba(35,30,27,.12)}.franchise-ledger article:nth-child(4){border-top:1px solid rgba(35,30,27,.12)}.franchise-intro,.franchise-support,.franchise-formats header,.franchise-stages,.franchise-stages header{grid-template-columns:1fr}.franchise-intro,.franchise-support,.franchise-stages{padding:90px var(--mobile-gutter)}.franchise-formats header{gap:25px;padding:0 var(--mobile-gutter) 40px}.franchise-formats>div{grid-template-columns:1fr;margin:0 var(--mobile-gutter);gap:8px}.franchise-formats article{min-height:390px;padding:25px}.franchise-roastery{grid-template-columns:1fr;margin:0 var(--mobile-gutter)}.roastery-copy{min-height:620px;padding:58px 25px}.franchise-roastery figure{min-height:610px}.franchise-support{gap:50px}.franchise-support header{position:static}.franchise-history{margin:0 var(--mobile-gutter);padding:70px 25px}.franchise-history header{display:block}.franchise-history header strong{display:block;margin-top:25px}.franchise-history>div{grid-template-columns:1fr 1fr;margin-top:50px}.franchise-history article:nth-child(n){padding:22px 18px 22px 0;border-top:1px solid rgba(255,255,255,.23);border-right:0;border-bottom:0;border-left:0}.franchise-history article:nth-child(2n){padding-left:18px;border-left:1px solid rgba(255,255,255,.23)}.franchise-history article:nth-last-child(-n+2){border-bottom:1px solid rgba(255,255,255,.23)}.franchise-history article p{margin-top:45px}.franchise-stages header{gap:25px}.franchise-stages>div{grid-template-columns:1fr 1fr}.franchise-stages article{border-bottom:1px solid var(--line)}}
-  @media(max-width:560px){.franchise-ledger strong{font-size:31px}.franchise-ledger .ledger-main strong{font-size:78px}.franchise-ledger article{min-height:190px;padding:22px}.franchise-intro h2{font-size:52px}.roastery-copy{min-height:570px}.roastery-copy h2{font-size:44px}.franchise-roastery figure{min-height:470px}.franchise-history h2{font-size:49px}.franchise-history article{min-height:235px}.franchise-history article span{font-size:45px}.franchise-history article p{font-size:11px}.franchise-stages>div{grid-template-columns:1fr}.franchise-stages article{min-height:240px;padding-left:0!important;border-right:0}.franchise-stages h3{margin-top:62px}}
-  .franchise-ledger{grid-template-columns:1.15fr repeat(3,1fr)}.franchise-ledger article{min-width:0}.franchise-ledger article:last-child strong{font-size:clamp(25px,2.65vw,42px);line-height:.95}.franchise-ledger article:nth-child(2) strong{font-size:clamp(26px,3vw,46px)}.format-metrics{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.format-metrics strong{font-size:12px}.format-metrics strong+strong{color:var(--muted);font-weight:700}.franchise-support h2 em,.franchise-terms h2 em{font-family:'21Cent',serif;font-weight:400}.franchise-terms{display:grid;grid-template-columns:minmax(0,.82fr) minmax(440px,1.18fr);gap:clamp(60px,10vw,170px);padding:clamp(105px,12vw,180px) var(--content-gutter);background:#eee9e1}.franchise-kicker{margin:0 0 22px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.franchise-terms h2{margin:0;font-size:clamp(48px,5.5vw,88px);line-height:.88}.franchise-terms-list{border-top:1px solid var(--line)}.franchise-terms-list article{display:grid;grid-template-columns:46px 1fr;gap:17px;padding:23px 0;border-bottom:1px solid var(--line)}.franchise-terms-list span{padding-top:4px;font-size:10px;font-weight:800}.franchise-terms-list h3{margin:0;font-size:clamp(20px,1.8vw,28px);letter-spacing:-.045em}.franchise-terms-list p{max-width:520px;margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.6}.franchise-terms-highlight{margin-inline:-16px;padding-inline:16px!important;background:var(--lime);color:var(--moss)}.franchise-terms-highlight p{color:var(--moss)}.franchise-case{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);min-height:620px;overflow:hidden;border-radius:var(--radius);background:#d8e5df}.franchise-case-image{display:block;min-height:100%;overflow:hidden;background:#263b2f}.franchise-case-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,1,.36,1)}.franchise-case:hover img{transform:scale(1.025)}.franchise-case-copy{display:flex;align-items:flex-start;justify-content:center;padding:clamp(45px,6vw,90px);flex-direction:column}.franchise-case-copy h2{margin:0;font-size:clamp(43px,4.8vw,73px);line-height:.86}.franchise-case-copy>p:not(.franchise-kicker){max-width:330px;margin:22px 0 0;color:var(--muted);font-size:13px;line-height:1.68}.franchise-case-copy>a{display:inline-flex;gap:18px;align-items:center;margin-top:35px;padding-bottom:5px;border-bottom:1px solid currentColor;color:inherit;font-size:11px;font-weight:800;text-decoration:none}.franchise-case-copy>a span{font-size:19px;line-height:.7}
-  @media(max-width:1000px){.franchise-ledger{grid-template-columns:1fr 1fr}.franchise-ledger article:nth-child(5){border-left:0;border-top:1px solid rgba(35,30,27,.12)}.franchise-terms{grid-template-columns:1fr;padding:90px var(--mobile-gutter);gap:48px}.franchise-case{grid-template-columns:1fr;margin:0 var(--mobile-gutter)}.franchise-case-image{min-height:480px}.franchise-case-copy{min-height:460px;padding:58px 25px}}
-  @media(max-width:560px){.franchise-ledger{grid-template-columns:1fr}.franchise-ledger article:nth-child(n){min-height:150px;border-top:1px solid rgba(35,30,27,.12);border-left:0}.franchise-ledger article:first-child{border-top:0}.franchise-ledger article:last-child strong{font-size:30px}.franchise-terms{padding-block:72px}.franchise-terms h2{font-size:49px}.franchise-terms-list article{grid-template-columns:35px 1fr}.franchise-terms-highlight{margin-inline:-8px;padding-inline:8px!important}.franchise-case-image{min-height:340px}.franchise-case-copy{min-height:390px}.franchise-case-copy h2{font-size:49px}}
-  .franchise-ledger{grid-template-columns:1.15fr repeat(3,1fr)}.franchise-roastery{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr)}.roastery-copy{position:relative;z-index:1;background:#24201d}.franchise-roastery figure{position:relative;z-index:0}
-  @media(max-width:1000px){.franchise-ledger{grid-template-columns:1fr 1fr}.franchise-roastery{grid-template-columns:1fr}}
-  @media(max-width:560px){.franchise-ledger{grid-template-columns:1fr}}
-  @media(prefers-reduced-motion:reduce){.franchise-hero>img,.franchise-hero-copy{animation:none}.franchise-formats article,.franchise-roastery img,.franchise-support li{transition:none}}
+  @media(max-width:1000px){.franchise-hero{min-height:calc(100svh - 116px);margin:0 var(--mobile-gutter);border-radius:var(--radius)}.franchise-hero h1{max-width:620px!important;font-size:clamp(48px,12.5vw,64px)!important}.franchise-hero-copy>p{max-width:380px;font-size:13px}.franchise-ledger{grid-template-columns:1fr 1fr;margin-right:var(--mobile-gutter);margin-left:var(--mobile-gutter)}.franchise-ledger article{min-height:210px}.franchise-ledger article:nth-child(3){border-left:0;border-top:1px solid rgba(35,30,27,.12)}.franchise-ledger article:nth-child(4){border-top:1px solid rgba(35,30,27,.12)}.franchise-intro,.franchise-formats header,.franchise-stages,.franchise-stages header{grid-template-columns:1fr}.franchise-intro,.franchise-stages{padding:90px var(--mobile-gutter)}.franchise-formats header{gap:25px;padding:0 var(--mobile-gutter) 40px}.franchise-formats>div{grid-template-columns:1fr;margin:0 var(--mobile-gutter);gap:8px}.franchise-formats article{min-height:390px;padding:25px}.franchise-roastery{grid-template-columns:1fr;margin:0 var(--mobile-gutter)}.roastery-copy{min-height:0;padding:58px 25px}.franchise-roastery figure{min-height:610px}.franchise-history{margin:0 var(--mobile-gutter);padding:70px 25px}.franchise-history header{display:block}.franchise-history header strong{display:block;margin-top:25px}.franchise-history>div{grid-template-columns:1fr 1fr;margin-top:50px}.franchise-history article:nth-child(n){padding:22px 18px 22px 0;border-top:1px solid rgba(255,255,255,.23);border-right:0;border-bottom:0;border-left:0}.franchise-history article:nth-child(2n){padding-left:18px;border-left:1px solid rgba(255,255,255,.23)}.franchise-history article:nth-last-child(-n+2){border-bottom:1px solid rgba(255,255,255,.23)}.franchise-history article p{margin-top:45px}.franchise-stages header{gap:25px}.franchise-stages>div{grid-template-columns:1fr 1fr}.franchise-stages article{border-bottom:1px solid var(--line)}}
+  @media(max-width:560px){.franchise-ledger strong{font-size:31px}.franchise-ledger .ledger-main strong{font-size:78px}.franchise-ledger article{min-height:190px;padding:22px}.franchise-intro h2{font-size:52px}.roastery-copy h2{font-size:44px}.franchise-roastery figure{min-height:470px}.franchise-history article{min-height:235px}.franchise-history article span{font-size:45px}.franchise-history article p{font-size:11px}.franchise-stages>div{grid-template-columns:1fr}.franchise-stages article{min-height:240px;padding-left:0!important;border-right:0}.franchise-stages h3{margin-top:62px}}
+  .franchise-hero { display:flex; align-items:flex-end; padding:60px var(--content-gutter) clamp(40px,6vw,90px) }
+
+  .franchise-formats article details { margin:14px 0 20px; font-size:12px }
+  .format-metrics { display:grid; gap:8px }
+  .format-metrics strong:first-child { font-size:20px }
+  .chapter { padding:clamp(84px,9vw,150px) var(--content-gutter) }
+  .chapter h2 { margin:0; font-size:clamp(44px,5.1vw,86px) }
+  .chapter em { font:400 1em/.94 '21Cent',serif; letter-spacing:-.05em }
+  .chapter h3, .chapter dt { font-size:clamp(19px,1.52vw,25px); letter-spacing:-.045em; line-height:1.12; font-weight:750; margin:0 }
+  .chapter p, .chapter dd, .partner li { margin:12px 0 0; font-size:14px; line-height:1.65; color:var(--muted) }
+  .chapter h2 + p { margin-top:26px }
+  .perks>div, .partner>div>div { display:grid; gap:42px 3vw; margin-top:52px }
+  .perks>div { grid-template-columns:repeat(3,1fr) }
+  .perks article { border-top:1px solid var(--line); padding-top:24px }
+  .perks svg { color:#597128; margin-bottom:22px }
+  .project, .partner, .economy, .questions { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,1fr); gap:5vw }
+  .project img, .partner img { width:100%; height:100%; object-fit:cover; border-radius:var(--radius) }
+  .project img, .partner img { min-height:0; max-height:850px; align-self:center }
+  .project ol { padding:0; margin:40px 0 0; list-style:none; counter-reset:phase }
+  .project li { position:relative; border-top:1px solid var(--line); padding:22px 0 22px 46px; counter-increment:phase }
+  .project li::before { content:counter(phase,decimal-leading-zero); position:absolute; left:0; font:italic 24px/1 '21Cent',serif }
+  .inquiry { display:inline-flex; margin-top:28px; padding:17px 24px; background:var(--lime); color:var(--moss); font-size:13px; font-weight:800; border-radius:var(--radius); text-decoration:none }
+  .inquiry:hover { background:#d0e577 }
+  .partner { grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr); align-items:center; padding-top:0 }
+  .partner>div>div { grid-template-columns:repeat(2,1fr) }
+  .partner ul { list-style:none; margin:24px 0 0; padding:0 }
+  .partner li { border-top:1px solid var(--line); padding-top:12px }
+  .economy, .questions { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) }
+  .economy { margin-top:14px; background:#e2ebd6; border-radius:var(--radius); padding-block:clamp(55px,6vw,100px) }
+  .economy header p { max-width:410px }
+  .economy dl { margin:0 }
+  .economy dd, .economy p { color:#464c40 }
+  .economy dt:not(:first-child) { border-top:1px solid #bec9af; margin-top:24px; padding-top:24px }
+  .questions { padding-top:0 }
+  .answer { overflow:hidden }
+  details { border-top:1px solid var(--line) }
+  details:last-child { border-bottom:1px solid var(--line) }
+  summary { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:22px 0; font-weight:700; cursor:pointer; list-style:none; letter-spacing:-.025em }
+  summary::-webkit-details-marker { display:none }
+  summary::after { content:'+'; font-size:24px; line-height:1; font-weight:400 }
+  details[open] summary::after { content:'−' }
+  .questions details p, .franchise-formats details p { margin:0; padding-bottom:22px; max-width:60ch }
+  .franchise-formats summary { padding:12px 0 }
+  @media(max-width:1200px) {
+    .chapter h2 { font-size:4.7vw }
+  }
+  @media(max-width:1000px) {
+    .franchise-hero { padding:48px 24px 36px }
+    .franchise-hero-shade { background:linear-gradient(0deg,#10251bea, #10251b85 58%, transparent) }
+    .chapter { padding:72px var(--mobile-gutter) }
+    .chapter h2 { font-size:clamp(36px,7vw,62px) }
+    .perks>div { grid-template-columns:repeat(2,1fr) }
+    .project, .partner, .economy, .questions { grid-template-columns:1fr; gap:36px }
+    .partner, .questions { padding-top:0 }
+    .project img, .partner img { height:clamp(300px,62vw,480px); object-position:center 40% }
+    .partner img { order:1 }
+    .economy { margin-inline:var(--mobile-gutter); padding:46px 24px }
+    .franchise-formats article { min-height:0 }
+  }
+  @media(max-width:600px) {
+    .perks>div, .partner>div>div { grid-template-columns:1fr; margin-top:32px; gap:26px }
+    .perks article { display:grid; grid-template-columns:40px 1fr; gap:8px 18px }
+    .perks svg { grid-row:1/3 }
+    .perks p { margin:0 }
+    .franchise-hero h1 { font-size:11vw!important }
+    .franchise-intro h2, .franchise-history h2, .franchise-stages h2, .franchise-formats h2 { font-size:10vw }
+    .roastery-copy h2 { font-size:9vw }
+    .franchise-history>div { grid-template-columns:1fr }
+    .franchise-history article:nth-child(n) { min-height:0; padding:20px 0; border:0; border-top:1px solid #ffffff44 }
+    .franchise-history article p { margin-top:10px; font-size:13px }
+    .franchise-stages>div { grid-template-columns:1fr }
+    .franchise-stages article:nth-child(n) { min-height:0; padding:20px 0; border-right:0 }
+    .franchise-stages h3 { margin-top:16px }
+  }
+  @media(prefers-reduced-motion:reduce){.franchise-hero>img,.franchise-hero-copy{animation:none}.franchise-formats article,.franchise-roastery img{transition:none}}
 </style>
