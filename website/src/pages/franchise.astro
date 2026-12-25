@@ -30,6 +30,7 @@ const photos = resolveFranchiseImages(page?.images)
     <article><strong>от 1<br />млн ₽</strong><span>паушальный<br />взнос</span></article>
     <article><strong>5%</strong><span>роялти</span></article>
     <article><strong>0 ₽</strong><span>маркетинговый<br />сбор</span></article>
+    <article><strong>от 15%</strong><span>доходность</span></article>
   </section>
 
   <section class="franchise-intro">
@@ -195,7 +196,7 @@ const photos = resolveFranchiseImages(page?.images)
     :global(html:not(.public-scroll-locked):has(#franchise-form:target)) { scroll-behavior: smooth }
   }
   .franchise-hero{position:relative;isolation:isolate;min-height:calc(100svh - 126px);overflow:hidden;border-radius:var(--radius);background:#172d24;color:#fff}.franchise-hero>img,.franchise-hero-shade{position:absolute;inset:0;width:100%;height:100%}.franchise-hero>img{z-index:-2;object-fit:cover;animation:franchise-image-in 1.15s cubic-bezier(.22,1,.36,1) both}.franchise-hero-shade{z-index:-1;background:linear-gradient(90deg,rgba(15,35,26,.96) 0%,rgba(15,35,26,.84) 35%,rgba(15,35,26,.2) 72%),linear-gradient(0deg,rgba(15,35,26,.42),transparent 55%)}.franchise-hero-copy{max-width:870px;animation:franchise-copy-in .75s .14s cubic-bezier(.22,1,.36,1) both}.franchise-hero h1{white-space:pre-line;overflow-wrap:anywhere;max-width:860px!important;margin:0;color:#fff!important;font-size:clamp(63px,7vw,118px)!important;line-height:.92!important}.franchise-hero-copy>p{max-width:570px;margin:27px 0 0;color:#e0e7e1;font-size:15px;line-height:1.62}.franchise-hero a{display:inline-flex;min-height:50px;align-items:center;margin-top:30px;padding:0 22px;border-radius:var(--radius);background:var(--lime);color:var(--moss);font-size:12px;font-weight:800;text-decoration:none;transition:background-color .2s ease,transform .2s ease}.franchise-hero a:hover{background:#d0e577;transform:translateY(-2px)}.franchise-hero a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-  .franchise-ledger{display:grid;grid-template-columns:1.15fr repeat(3,1fr);margin-top:14px;border-radius:var(--radius);background:#ede9e2;overflow:hidden}.franchise-ledger article{display:flex;min-height:240px;padding:clamp(25px,3vw,44px);border-left:1px solid rgba(35,30,27,.12);flex-direction:column}.franchise-ledger article:first-child{border-left:0;background:var(--lime);color:var(--moss)}.franchise-ledger strong{font-size:clamp(35px,4vw,62px);font-weight:800;line-height:.9;letter-spacing:-.075em}.franchise-ledger .ledger-main strong{font-size:clamp(83px,9vw,145px)}.franchise-ledger span{margin-top:auto;font-size:12px;font-weight:700;line-height:1.45}
+  .franchise-ledger{display:grid;grid-template-columns:1.15fr repeat(4,1fr);margin-top:14px;border-radius:var(--radius);background:#ede9e2;overflow:hidden}.franchise-ledger article{display:flex;min-height:240px;padding:clamp(25px,3vw,44px) clamp(18px,2vw,34px);border-left:1px solid rgba(35,30,27,.12);flex-direction:column}.franchise-ledger article:first-child{border-left:0;background:var(--lime);color:var(--moss)}.franchise-ledger strong{font-size:clamp(35px,4vw,62px);font-weight:800;line-height:.9;letter-spacing:-.075em}.franchise-ledger .ledger-main strong{font-size:clamp(83px,9vw,145px)}.franchise-ledger span{margin-top:auto;font-size:12px;font-weight:700;line-height:1.45}
   .franchise-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);align-items:end;gap:clamp(45px,8vw,135px);padding:clamp(110px,13vw,200px) var(--content-gutter)}.franchise-intro h2{margin:0;font-size:clamp(51px,6vw,98px)}.franchise-intro h2 em{font-family:'21Cent',serif;font-weight:400}.franchise-intro>div{display:grid;gap:22px;padding-bottom:6px}.franchise-intro p{max-width:520px;margin:0;color:var(--muted);font-size:14px;line-height:1.72}
   .franchise-formats{padding:0 0 14px}.franchise-formats header{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.55fr);align-items:end;gap:50px;padding:0 var(--content-gutter) 55px}.franchise-formats header h2{margin:0;font-size:clamp(50px,5.5vw,88px)}.franchise-formats header p{max-width:410px;margin:0 0 7px;color:var(--muted);font-size:13px;line-height:1.7}.franchise-formats>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.franchise-formats article{display:flex;min-height:470px;padding:clamp(25px,3vw,42px);border-radius:var(--radius);background:#e8e2d9;flex-direction:column;transition:transform .3s cubic-bezier(.22,1,.36,1),background-color .25s ease}.franchise-formats article:nth-child(2){background:#dfe9d3}.franchise-formats article:nth-child(3){background:#d8e5df}.franchise-formats article:hover{z-index:1;background:#fff;transform:translateY(-7px)}.franchise-formats article>span{font-size:11px;font-weight:800}.franchise-formats h3{margin:48px 0 15px;font-size:clamp(27px,2.95vw,48px);line-height:1;letter-spacing:-.075em}.franchise-formats strong{font-size:12px}.franchise-formats article p{max-width:370px;margin:20px 0 0;color:var(--muted);font-size:14px;line-height:1.65}.franchise-formats article a{display:inline-flex;align-self:flex-start;margin-top:auto;padding:14px 0;border-bottom:1px solid currentColor;color:inherit;font-size:13px;font-weight:800;text-decoration:none}
   .franchise-roastery{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);min-height:640px;overflow:hidden;border-radius:var(--radius);background:#24201d;color:#fff}.roastery-copy{display:flex;min-width:0;padding:clamp(40px,5vw,85px);flex-direction:column}.roastery-copy h2{margin:0;color:#fff;font-size:clamp(36px,4.1vw,68px);line-height:.84}.roastery-copy h2 em{font-family:'21Cent',serif;color:var(--lime);font-weight:400}.roastery-copy p{max-width:500px;margin:35px 0 0;color:#d9d2ca;font-size:13px;line-height:1.74}.roastery-copy p+p{margin-top:20px}.franchise-roastery figure{min-width:0;min-height:600px;margin:0;overflow:hidden}.franchise-roastery img{width:100%;height:100%;object-fit:cover;transition:transform .75s cubic-bezier(.22,1,.36,1)}.franchise-roastery:hover img{transform:scale(1.025)}
@@ -251,6 +252,16 @@ const photos = resolveFranchiseImages(page?.images)
     .chapter h2 { font-size:4.7vw }
   }
   @media(max-width:1000px) {
+    .franchise-ledger article:last-child {
+      grid-column:1 / -1;
+      flex-direction:row;
+      align-items:center;
+      gap:16px;
+      min-height:0;
+      border-left:0;
+      border-top:1px solid rgba(35,30,27,.12)
+    }
+    .franchise-ledger article:last-child span { margin-top:0 }
     .franchise-hero { padding:48px 24px 36px }
     .franchise-hero-shade { background:linear-gradient(0deg,#10251bea, #10251b85 58%, transparent) }
     .chapter { padding:72px var(--mobile-gutter) }
